@@ -1,0 +1,357 @@
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> SQLite-native observability</p>
+
+      <div class="hero-brand">
+        <.infinity id="hero-infinity" class="hero-infinity" />
+        <span class="hero-word">TIMELESS</span>
+      </div>
+
+      <h1 class="hero-title">
+        Telemetry that lives <span class="grad-text">inside your database.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Compressed metrics, logs, and traces in one SQLite/libSQL file — an embedded Elixir
+        &amp; Phoenix stack, and accounting history for Linux and the BEAM.
+      </p>
+
+      <div class="hero-actions">
+        <.link navigate={~p"/docs/getting-started"} class="btn btn-primary btn-lg">
+          Get started <span aria-hidden="true">→</span>
+        </.link>
+        <.link navigate={~p"/examples"} class="btn btn-secondary btn-lg">
+          Watch the recordings
+        </.link>
+        <a href="/dashboard" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
+          Live dashboard <span class="nav-ext">↗</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>3</strong>
+          <span>virtual tables, one extension</span>
+        </div>
+        <div class="stat">
+          <strong>~9.5×</strong>
+          <span>compression on 37.6M rows</span>
+        </div>
+        <div class="stat">
+          <strong>1 file</strong>
+          <span>no server, no daemon, no sidecar</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="terminal-card">
+        <div class="terminal-bar">
+          <span></span><span></span><span></span>
+          <em>sqlite3 telemetry.db</em>
+        </div>
+        <pre class="terminal-body"><code><span class="t-prompt">$</span> sqlite3 telemetry.db
+<span class="t-prompt">sqlite&gt;</span> .load ./libtimeless_ext
+<span class="t-prompt">sqlite&gt;</span> CREATE VIRTUAL TABLE metrics USING timeless_metrics;
+<span class="t-prompt">sqlite&gt;</span> CREATE VIRTUAL TABLE logs USING timeless_logs(index_keys='service,status');
+<span class="t-prompt">sqlite&gt;</span> CREATE VIRTUAL TABLE traces USING timeless_traces;
+<span class="t-prompt">sqlite&gt;</span> SELECT count(*), max(ts) FROM metrics;
+<span class="t-out"> 29700000 | 1790000000</span>
+
+<span class="t-ok">metrics  29.7M samples  475 MB →  59.7 MB   ( 8.0×)</span>
+<span class="t-ok">logs      5.0M entries  541 MB →  42.2 MB   (12.8×)</span>
+<span class="t-ok">traces    2.9M spans    721 MB →  80.2 MB   ( 9.0×)</span>
+<span class="t-out">total    1737 MB raw   → 182 MB stored   ( 9.5×)</span></code></pre>
+      </div>
+      <div class="hero-float-card">
+        <span class="float-dot"></span>
+        This site runs on Timeless
+        <a href="/dashboard" target="_blank" rel="noopener">open the dashboard ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="signals">
+  <div class="section-inner">
+    <header class="section-head">
+      <p class="eyebrow">One extension, three signals</p>
+      <h2>Put your telemetry where your data already lives.</h2>
+      <p class="section-lead">
+        <code>timeless-libsql</code>
+        is the core: a loadable SQLite extension that adds compressed,
+        indexed telemetry virtual tables to any SQLite or libSQL database. Everything else in the
+        family is built on it.
+      </p>
+    </header>
+
+    <div class="signal-grid">
+      <article class="signal-card accent-indigo">
+        <div class="signal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 17l4-8 4 5 4-9 3 6 3-3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3>Metrics</h3>
+        <p>
+          Gorilla-style compressed time series with rollups, retention, alerting, annotations,
+          forecasting, scraping, and Prometheus/VictoriaMetrics-compatible APIs.
+        </p>
+        <ul class="signal-list">
+          <li>~8× compression on realistic fleets</li>
+          <li>SQL queries or Elixir/PromQL API</li>
+        </ul>
+        <.link navigate={~p"/docs/metrics"} class="inline-link">Metrics guide <span>→</span></.link>
+      </article>
+
+      <article class="signal-card accent-cyan">
+        <div class="signal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 7h14M5 12h14M5 17h9" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3>Logs</h3>
+        <p>
+          Structured logs captured by a Logger handler, compressed into blocks, indexed in SQLite,
+          and searchable by level, message, metadata, and time.
+        </p>
+        <ul class="signal-list">
+          <li>~12.8× compression with OpenZL</li>
+          <li>Live tail subscriptions and VictoriaLogs HTTP API</li>
+        </ul>
+        <.link navigate={~p"/docs/logs"} class="inline-link">Logs guide <span>→</span></.link>
+      </article>
+
+      <article class="signal-card accent-violet">
+        <div class="signal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path
+              d="M3 7h5l2 3h3l2-3h6M3 17h5l2-3h3l2 3h6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+        <h3>Traces</h3>
+        <p>
+          OpenTelemetry spans received in-process with no HTTP hop, compressed into blocks, with
+          trace-id lookups, attribute indexes, and a Jaeger/OTLP-compatible query API.
+        </p>
+        <ul class="signal-list">
+          <li>~10× compression on rich spans</li>
+          <li>Waterfall reassembly and live span subscriptions</li>
+        </ul>
+        <.link navigate={~p"/docs/traces"} class="inline-link">Traces guide <span>→</span></.link>
+      </article>
+    </div>
+
+    <div class="callout-row">
+      <div class="callout">
+        <span class="callout-kicker">SQL it is</span>
+        <p>
+          Any SQLite client that can load an extension can create the tables, insert rows, and
+          query them with plain SQL. No query DSL, no server, no config files.
+        </p>
+        <.link navigate={~p"/docs/libsql"} class="inline-link">Read the timeless-libsql guide
+        <span>→</span></.link>
+      </div>
+      <div class="callout">
+        <span class="callout-kicker">Elixir it is</span>
+        <p>
+          The Elixir packages wrap the same storage with telemetry reporters, Logger capture,
+          OpenTelemetry export, LiveDashboard pages, and a one-line Phoenix install.
+        </p>
+        <.link navigate={~p"/docs/phoenix"} class="inline-link">Read the Phoenix guide
+        <span>→</span></.link>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted" id="paths">
+  <div class="section-inner">
+    <header class="section-head">
+      <p class="eyebrow">Pick your shape</p>
+      <h2>Three ways to use Timeless.</h2>
+    </header>
+
+    <div class="path-grid">
+      <article class="path-card">
+        <span class="path-number">01</span>
+        <h3>SQLite &amp; libSQL</h3>
+        <p>
+          Add the extension to an existing database. Build telemetry tables with <code>CREATE VIRTUAL TABLE</code>, ingest with <code>INSERT</code>, query with SQL, and
+          keep everything inside your normal backup, WAL, and replication story.
+        </p>
+        <div class="code-mini"><code>.load ./libtimeless_ext
+          CREATE VIRTUAL TABLE metrics USING timeless_metrics;</code></div>
+        <.link navigate={~p"/docs/libsql"} class="inline-link">Start with SQL <span>→</span></.link>
+      </article>
+
+      <article class="path-card">
+        <span class="path-number">02</span>
+        <h3>Embed in Phoenix</h3>
+        <p>
+          One dependency, one child spec, one router macro. Persistent metrics, logs, and traces
+          in LiveDashboard with historical charts, search, waterfalls, and backup downloads.
+        </p>
+        <div class="code-mini"><code>&#123;:timeless_phoenix, "~> 2.0"}
+
+          timeless_phoenix_dashboard "/dashboard"</code></div>
+        <.link navigate={~p"/docs/phoenix"} class="inline-link">Install timeless_phoenix
+        <span>→</span></.link>
+      </article>
+
+      <article class="path-card">
+        <span class="path-number">03</span>
+        <h3>Account for Linux &amp; the BEAM</h3>
+        <p>
+          <code>timeless-acct</code> records sar-style host history, per-unit and per-process
+          series, every exit, and a span per job. <code>timeless_beam_acct</code> does the same
+          for a running BEAM node.
+        </p>
+        <div class="code-mini"><code>timeless-acct watch
+          mix timeless_beam_acct.watch</code></div>
+        <div class="link-row">
+          <.link navigate={~p"/docs/acct-linux"} class="inline-link">Linux accounting
+          <span>→</span></.link>
+          <.link navigate={~p"/docs/acct-beam"} class="inline-link">BEAM accounting <span>→</span></.link>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-inner">
+    <header class="section-head split-head">
+      <div>
+        <p class="eyebrow">The family</p>
+        <h2>{@project_count} projects, one storage layer.</h2>
+      </div>
+      <.link navigate={~p"/docs"} class="inline-link">Browse all guides <span>→</span></.link>
+    </header>
+
+    <div :for={{category, projects} <- @project_groups} class="project-group">
+      <h3 class="project-group-title">{category}</h3>
+      <div class="project-grid">
+        <article :for={project <- projects} class={"project-card accent-#{project.accent}"}>
+          <div class="project-card-top">
+            <span class="pill">{project.name}</span>
+            <span class="project-tag">{project.tag}</span>
+          </div>
+          <h4>{project.tagline}</h4>
+          <p>{project.description}</p>
+          <div class="link-row">
+            <.link navigate={~p"/docs/#{project.doc}"} class="inline-link">Guide <span>→</span></.link>
+            <a
+              href={project.repo}
+              class="inline-link muted-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub ↗
+            </a>
+            <a
+              :if={Map.get(project, :hex)}
+              href={project.hex}
+              class="inline-link muted-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              HexDocs ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted" id="docs">
+  <div class="section-inner">
+    <header class="section-head split-head">
+      <div>
+        <p class="eyebrow">Documentation</p>
+        <h2>Full guides, from SQL to Phoenix to process accounting.</h2>
+      </div>
+      <.link navigate={~p"/docs"} class="inline-link">All {length(@docs)} guides <span>→</span></.link>
+    </header>
+
+    <div class="home-docs-grid">
+      <a :for={doc <- Enum.take(@docs, 6)} href={~p"/docs/#{doc.slug}"} class="doc-card">
+        <span class="doc-section-label">{doc.section}</span>
+        <h3>{doc.title}</h3>
+        <p>{doc.description}</p>
+        <span class="doc-more">Read guide <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="recordings">
+  <div class="section-inner">
+    <div class="cast-split">
+      <div class="cast-split-copy">
+        <p class="eyebrow">Asciinema examples</p>
+        <h2>Every feature, recorded in a real terminal.</h2>
+        <p class="section-lead">
+          Watch the SQLite tour, embedded Elixir APIs, HTTP ingest, Phoenix setup, and accounting
+          tools run for real. Every guide embeds its recording, and the examples page collects
+          them all in one place.
+        </p>
+        <div class="cast-checks">
+          <span><span class="check">✓</span> SQLite tables, compression, housekeeping</span>
+          <span><span class="check">✓</span> Metrics, logs, traces: embed + HTTP + live tail</span>
+          <span><span class="check">✓</span> Phoenix doctor, dashboards, and the stack surface</span>
+          <span><span class="check">✓</span> Linux and BEAM accounting walkthroughs</span>
+        </div>
+        <.link navigate={~p"/examples"} class="btn btn-primary">
+          Open the examples gallery <span aria-hidden="true">→</span>
+        </.link>
+      </div>
+
+      <div class="cast-preview">
+        <div class="cast-preview-head">
+          <span class="cast-label">asciinema</span>
+          <strong>{@featured_cast.title}</strong>
+        </div>
+        <div class="cast-player" data-cast={"/casts/#{@featured_cast.id}.cast"}></div>
+        <p class="cast-preview-desc">{@featured_cast.description}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cta-section" id="dashboard">
+  <div class="section-inner">
+    <div class="cta-band">
+      <div class="cta-band-copy">
+        <p class="eyebrow">This site is the demo</p>
+        <h2>The public dashboard is live, and it runs on Timeless.</h2>
+        <p>
+          Every page view, log line, and demo request is captured by the same embedded
+          <code>timeless_phoenix</code> stack this site documents. Open it to see persistent
+          metrics history, searchable logs, and OpenTelemetry trace waterfalls — no login
+          required.
+        </p>
+        <div class="cta-stack">
+          <span>timeless_phoenix</span>
+          <span>timeless_metrics</span>
+          <span>timeless_logs</span>
+          <span>timeless_traces</span>
+        </div>
+      </div>
+      <div class="cta-band-actions">
+        <a href="/dashboard" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+          Open the public dashboard <span class="nav-ext">↗</span>
+        </a>
+        <.link navigate={~p"/docs/phoenix"} class="btn btn-secondary btn-lg">
+          How it works
+        </.link>
+      </div>
+    </div>
+  </div>
+</section>

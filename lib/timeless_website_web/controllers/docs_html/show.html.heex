@@ -1,0 +1,57 @@
+<section class="docs-layout">
+  <aside class="docs-sidebar" aria-label="Documentation navigation">
+    <div class="sidebar-search">
+      <a href={~p"/docs"} class="sidebar-home">← All guides</a>
+    </div>
+    <nav class="sidebar-nav">
+      <div :for={{section, docs} <- @groups} class="sidebar-group">
+        <p class="sidebar-heading">{section}</p>
+        <a
+          :for={doc <- docs}
+          href={~p"/docs/#{doc.slug}"}
+          class={if doc.slug == @doc.slug, do: "sidebar-link is-active", else: "sidebar-link"}
+        >
+          {doc.title}
+        </a>
+      </div>
+    </nav>
+  </aside>
+
+  <article class="doc-article">
+    <header class="doc-header">
+      <p class="eyebrow">{@doc.section}</p>
+      <h1>{@doc.title}</h1>
+      <p class="doc-lead">{@doc.description}</p>
+      <div class="doc-header-meta">
+        <span>{@doc.read_minutes} min read</span>
+        <a :if={@doc.repo} href={@doc.repo} target="_blank" rel="noopener noreferrer">
+          Source on GitHub ↗
+        </a>
+        <a :if={@doc.docs_url} href={@doc.docs_url} target="_blank" rel="noopener noreferrer">
+          HexDocs ↗
+        </a>
+        <a href={~p"/examples"} class="doc-header-cast-link">Asciinema examples →</a>
+      </div>
+    </header>
+
+    <div class="markdown-body" id="doc-body">
+      {Phoenix.HTML.raw(@doc.body_html)}
+    </div>
+
+    <nav class="doc-pager" aria-label="Guide pagination">
+      <.link :if={@prev} navigate={~p"/docs/#{@prev.slug}"} class="pager-link">
+        <span>← Previous</span>
+        <strong>{@prev.title}</strong>
+      </.link>
+      <.link :if={@next} navigate={~p"/docs/#{@next.slug}"} class="pager-link pager-next">
+        <span>Next →</span>
+        <strong>{@next.title}</strong>
+      </.link>
+    </nav>
+  </article>
+
+  <aside class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <nav id="toc"></nav>
+  </aside>
+</section>

@@ -1,0 +1,98 @@
+<div class="site-frame">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="brand-mark" aria-label="Timeless home">
+        <.infinity id="nav-infinity" class="brand-infinity" />
+        <span class="brand-word">TIMELESS</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/#signals">Signals</a>
+        <a href="/#projects">Projects</a>
+        <a href={~p"/docs"} class={nav_active(@conn, "/docs")}>Docs</a>
+        <a href={~p"/examples"} class={nav_active(@conn, "/examples")}>Examples</a>
+        <a href="/dashboard" target="_blank" rel="noopener">
+          Dashboard <span class="nav-ext">↗</span>
+        </a>
+      </nav>
+
+      <div class="site-actions">
+        <a
+          href="https://github.com/awksedgreep/timeless-libsql"
+          class="nav-github"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+        <a href={~p"/docs/getting-started"} class="btn btn-sm btn-primary">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {@inner_content}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <.infinity id="footer-infinity" class="footer-infinity" />
+        <p class="footer-label">Built with Timeless</p>
+        <p class="footer-copy">
+          One SQLite extension, an embedded Elixir/Phoenix stack, and accounting history for Linux and the BEAM.
+          This site runs on the stack it documents.
+        </p>
+      </div>
+
+      <div class="footer-columns">
+        <div>
+          <p class="footer-heading">Documentation</p>
+          <a href={~p"/docs/getting-started"}>Getting started</a>
+          <a href={~p"/docs/libsql"}>timeless-libsql</a>
+          <a href={~p"/docs/metrics"}>timeless_metrics</a>
+          <a href={~p"/docs/logs"}>timeless_logs</a>
+          <a href={~p"/docs/traces"}>timeless_traces</a>
+          <a href={~p"/docs/phoenix"}>timeless_phoenix</a>
+        </div>
+        <div>
+          <p class="footer-heading">Explore</p>
+          <a href={~p"/docs"}>All guides</a>
+          <a href={~p"/examples"}>Asciinema examples</a>
+          <a href="/dashboard" target="_blank" rel="noopener">Public dashboard ↗</a>
+          <a href={~p"/docs/acct-linux"}>Linux accounting</a>
+          <a href={~p"/docs/acct-beam"}>BEAM accounting</a>
+          <a href={~p"/docs/stack"}>TimelessStack</a>
+        </div>
+        <div>
+          <p class="footer-heading">Source</p>
+          <a href="https://github.com/awksedgreep/timeless-libsql" target="_blank" rel="noopener">timeless-libsql</a>
+          <a href="https://github.com/awksedgreep/timeless_phoenix" target="_blank" rel="noopener">timeless_phoenix</a>
+          <a href="https://github.com/awksedgreep/timeless-acct" target="_blank" rel="noopener">timeless-acct</a>
+          <a
+            href="https://github.com/awksedgreep/timeless_beam_acct"
+            target="_blank"
+            rel="noopener"
+          >timeless_beam_acct</a>
+          <a href="https://github.com/awksedgreep" target="_blank" rel="noopener">All repositories</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>MIT licensed · Built by Mark Cotner</span>
+      <span class="footer-quote">
+        “The first thing you do to time series data is squash the timestamp.”
+      </span>
+    </div>
+  </footer>
+</div>
+
+<div class="flash-stack" aria-live="polite">
+  <p :if={Phoenix.Flash.get(@flash, :info)} class="flash flash-info">
+    {Phoenix.Flash.get(@flash, :info)}
+  </p>
+  <p :if={Phoenix.Flash.get(@flash, :error)} class="flash flash-error">
+    {Phoenix.Flash.get(@flash, :error)}
+  </p>
+</div>

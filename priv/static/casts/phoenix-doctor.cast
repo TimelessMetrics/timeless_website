@@ -1,0 +1,10 @@
+{"version":2,"width":110,"height":30,"timestamp":1798069371,"idle_time_limit":2.0,"command":"bash /home/mcotner/Documents/elixir/timeless/timeless_website/scripts/casts/phoenix-doctor.sh","title":"phoenix-doctor","env":{"SHELL":"/usr/bin/bash"}}
+[0.00735, "o", "\r\n\u001b[1;32m$\u001b[0m mix phx.routes | grep -E 'dashboard|timeless'\r\n"]
+[0.448333, "o", "  *     /timeless/downloads                    TimelessMetricsDashboard.DownloadPlug [store: :tp_default_timeless]\r\n"]
+[0.448343, "o", "  GET   /dashboard/css-:md5                    Phoenix.LiveDashboard.Assets :css\r\n  GET   /dashboard/js-:md5                     Phoenix.LiveDashboard.Assets :js\r\n  GET   /dashboard                             Phoenix.LiveDashboard.PageLive :home\r\n"]
+[0.448345, "o", "  GET   /dashboard/:page                       Phoenix.LiveDashboard.PageLive :page\r\n"]
+[0.448672, "o", "  GET   /dashboard/:node/:page                 Phoenix.LiveDashboard.PageLive :page\r\n"]
+[0.957233, "o", "\r\n\u001b[1;32m$\u001b[0m OBSERVABILITY_DATA_DIR=\"$STORE\" DEMO_TRAFFIC=false mix run -e 'TimelessPhoenix.doctor()'\r\n"]
+[1.691545, "o", "== timeless_phoenix doctor ==\r\nlogs:\r\n  [ok] logs running on the libSQL engine\r\n  [ok] extension 0.8.9, data ABI 1\r\n  [ok] no legacy store (fresh or already cleaned)\r\n  [ok] 2 entries, 0 blocks\r\nmetrics:\r\n  [ok] metrics running on the libSQL engine\r\n  [ok] extension 0.8.9, data ABI 1\r\n  [ok] no legacy rust_engine/ store (fresh or already cleaned)\r\n  [ok] 0 series, 0 points\r\ntraces:\r\n  [ok] traces running on the libSQL engine\r\n  [ok] extension 0.8.9, data ABI 1\r\n  [ok] no legacy store (fresh or already cleaned)\r\n  [ok] 0 spans, 0 blocks\r\n"]
+[1.693582, "o", "verdict: OK\r\n"]
+[2.107738, "x", "0"]

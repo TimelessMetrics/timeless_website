@@ -1,0 +1,54 @@
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p class="eyebrow">Documentation</p>
+    <h1>Everything in the Timeless family.</h1>
+    <p class="page-lead">
+      {@docs_count} guides covering the SQLite/libSQL extension, the embedded Elixir and Phoenix
+      stack, and the Linux and BEAM accounting tools. Every guide includes runnable examples and
+      the asciinema recordings that show them working.
+    </p>
+    <div class="docs-search">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input
+        id="docs-search"
+        type="search"
+        placeholder="Search guides — try “compression”, “alerts”, “poller”, “exits”…"
+        autocomplete="off"
+        aria-label="Search documentation"
+      />
+      <kbd>/</kbd>
+    </div>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="docs-index" id="docs-index">
+    <div :for={{section, docs} <- @groups} class="docs-section-group">
+      <h2 class="docs-section-heading">{section}</h2>
+      <div class="docs-card-grid">
+        <a
+          :for={doc <- docs}
+          href={~p"/docs/#{doc.slug}"}
+          class="doc-card"
+          data-search={String.downcase("#{doc.title} #{doc.description} #{doc.section}")}
+        >
+          <div class="doc-card-top">
+            <span class="doc-section-label">{doc.section}</span>
+            <span :if={doc.casts != []} class="doc-cast-badge">
+              ▶ {length(doc.casts)} recording{if length(doc.casts) > 1, do: "s", else: ""}
+            </span>
+          </div>
+          <h3>{doc.title}</h3>
+          <p>{doc.description}</p>
+          <div class="doc-card-meta">
+            <span>{doc.read_minutes} min read</span>
+            <span class="doc-more">Read guide <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+  <p id="docs-empty" class="docs-empty" hidden>
+    No guides match that search. Try a broader term or <a href={~p"/docs"}>browse everything</a>.
+  </p>
+</section>

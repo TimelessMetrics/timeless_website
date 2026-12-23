@@ -1,0 +1,5 @@
+timelessmetrics.com {
+	reverse_proxy 127.0.0.1:5880 {
+		header_up X-Forwarded-For {remote_host}
+	}
+}

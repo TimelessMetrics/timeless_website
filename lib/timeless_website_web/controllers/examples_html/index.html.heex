@@ -1,0 +1,45 @@
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p class="eyebrow">Asciinema examples</p>
+    <h1>Watch every feature work in a real terminal.</h1>
+    <p class="page-lead">
+      These are recordings of the actual CLI tools, SQLite extension, and Elixir APIs running
+      locally. Press play on any clip, or jump to the guide that explains what you are seeing.
+    </p>
+  </div>
+</section>
+
+<section class="page-section">
+  <div class="filter-bar" role="group" aria-label="Filter examples by category">
+    <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+    <button
+      :for={category <- @categories}
+      type="button"
+      class="filter-chip"
+      data-filter={category}
+    >
+      {category}
+    </button>
+  </div>
+
+  <div class="cast-list" id="cast-list">
+    <article :for={cast <- @casts} class="cast-card" data-category={cast.category}>
+      <header class="cast-card-head">
+        <div class="cast-card-copy">
+          <div class="cast-card-meta">
+            <span class="cast-category">{cast.category}</span>
+            <code class="cast-id">{cast.id}.cast</code>
+          </div>
+          <h2>{cast.title}</h2>
+          <p>{cast.description}</p>
+        </div>
+        <a :if={cast.doc} href={~p"/docs/#{cast.doc}"} class="cast-doc-link">
+          Read the guide <span aria-hidden="true">→</span>
+        </a>
+      </header>
+      <div class="cast-player" data-cast={"/casts/#{cast.id}.cast"}></div>
+    </article>
+  </div>
+
+  <p id="cast-empty" class="docs-empty" hidden>No recordings in that category yet.</p>
+</section>
