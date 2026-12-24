@@ -147,7 +147,7 @@ defmodule TimelessWebsite.Casts do
       id: "acct-linux-watch",
       title: "timeless-acct: rewind with watch",
       description:
-        "Draw a watch screen at a past moment from a local store, with timeline and unit/process views.",
+        "Open the full-screen watch UI on a recorded store: navigate units, processes, jobs, and exits, step through time, go live, show slices, and re-sort.",
       category: "Accounting",
       doc: "acct-linux"
     },
@@ -155,7 +155,7 @@ defmodule TimelessWebsite.Casts do
       id: "acct-beam",
       title: "timeless_beam_acct: accounting for a BEAM node",
       description:
-        "Run an in-process collector while real tasks and job trees execute, then read top processes, exit records, job trees, and collector status.",
+        "Run a live BEAM node with a collector while tasks and job trees execute, then drive the full-screen watch UI across groups, processes, jobs, exits, sorting, applications, and live refresh.",
       category: "Accounting",
       doc: "acct-beam"
     }
