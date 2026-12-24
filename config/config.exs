@@ -7,11 +7,12 @@ config :timeless_website,
 # priv/static/casts. The Telemetry module and TimelessPhoenix collect real
 # telemetry for the public dashboard.
 config :timeless_website, TimelessWebsiteWeb.Endpoint,
-  url: [host: "localhost"],
+  url: [host: "localhost", port: 4000, scheme: "http"],
   adapter: Bandit.PhoenixAdapter,
   render_errors: [
     formats: [html: TimelessWebsiteWeb.ErrorHTML, json: TimelessWebsiteWeb.ErrorJSON],
-    layout: false
+    root_layout: {TimelessWebsiteWeb.Layouts, :root},
+    layout: {TimelessWebsiteWeb.Layouts, :app}
   ],
   pubsub_server: TimelessWebsite.PubSub,
   live_view: [signing_salt: "timeless-website"]

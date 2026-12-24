@@ -17,8 +17,10 @@ HTTP, no protobuf hop), compresses them with OpenZL columnar blocks (~10× on
 rich spans), and indexes them for trace-level and span-level queries. Zero
 external infrastructure is required.
 
-It is part of the embedded stack with TimelessMetrics and TimelessLogs, and
-uses the shared libSQL extension as its default engine.
+It is part of the embedded stack with TimelessMetrics and TimelessLogs.
+TimelessPhoenix configures it on the shared libSQL extension (`engine: :libsql`);
+as a standalone application its default is the legacy block engine unless you
+set `engine: :libsql`.
 
 ## Install and configure
 
@@ -154,10 +156,10 @@ config :timeless_traces, http: true
 # or config :timeless_traces, http: [port: 10428, bearer_token: "secret"]
 ```
 
-Or add `{TimelessTraces.HTTP, port: 10428}` to your supervision tree. With
-`engine: :libsql`, mount the HTTP server explicitly this way — the libSQL
-supervisor starts the store only. TimelessPhoenix 2.x does not serve embedded
-HTTP APIs; use the Rust data-plane services for network APIs in a stack.
+The application starts the configured HTTP server on both engines; you can
+also mount `{TimelessTraces.HTTP, port: 10428}` directly in your supervision
+tree. TimelessPhoenix 2.x does not serve embedded HTTP APIs itself; use the
+Rust data-plane services for network APIs in a stack deployment.
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -219,6 +221,8 @@ Search parameters: `service`, `operation`, `start`/`end` (microseconds),
 `limit`, `minDuration`/`maxDuration` (e.g. `100ms`, `2s`, `500us`, or
 nanoseconds without a suffix). Responses are Jaeger JSON, so Jaeger UI can
 point at TimelessTraces.
+
+{{cast:traces-http}}
 
 ## Query optimization
 

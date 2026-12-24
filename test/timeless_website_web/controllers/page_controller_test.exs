@@ -12,6 +12,31 @@ defmodule TimelessWebsiteWeb.PageControllerTest do
     assert html =~ "timeless_beam_acct"
     assert html =~ "/dashboard"
     assert html =~ "/casts/libsql-tour.cast"
+    assert html =~ ~s(property="og:title")
+    assert html =~ ~s(property="og:image")
+    assert html =~ "/images/og-image.png"
+    assert html =~ ~s(name="twitter:card")
+    assert html =~ ~s(rel="canonical")
+  end
+
+  test "GET /sitemap.xml lists the site pages and every guide", %{conn: conn} do
+    conn = get(conn, "/sitemap.xml")
+    assert response(conn, 200) =~ "<urlset"
+    assert get_resp_header(conn, "content-type") |> hd() =~ "application/xml"
+    body = response(conn, 200)
+
+    for doc <- TimelessWebsite.Docs.all() do
+      assert body =~ "/docs/#{doc.slug}"
+    end
+
+    assert body =~ "http://localhost:4002/"
+    assert body =~ "/examples"
+  end
+
+  test "OG image asset exists" do
+    path = Application.app_dir(:timeless_website, "priv/static/images/og-image.png")
+    assert File.exists?(path)
+    assert File.read!(path) |> binary_part(0, 8) == <<137, 80, 78, 71, 13, 10, 26, 10>>
   end
 
   test "GET /health returns ok", %{conn: conn} do

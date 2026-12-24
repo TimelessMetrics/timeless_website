@@ -9,9 +9,17 @@ defmodule TimelessWebsiteWeb.Layouts do
   # `plug :put_layout` in the router; the root layout wraps every page.
   embed_templates "layouts/*"
 
-  def nav_active(conn, prefix) do
+  def nav_active(%Plug.Conn{} = conn, prefix) do
     path = Phoenix.Controller.current_path(conn)
     if prefix == "/" and path == "/", do: "is-active"
     if prefix != "/" and String.starts_with?(path, prefix), do: "is-active"
   end
+
+  def nav_active(_conn, _prefix), do: nil
+
+  def nav_current(%Plug.Conn{} = conn, prefix) do
+    if nav_active(conn, prefix) == "is-active", do: "page"
+  end
+
+  def nav_current(_conn, _prefix), do: nil
 end

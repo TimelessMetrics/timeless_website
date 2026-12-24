@@ -1,6 +1,7 @@
 import Config
 
 config :timeless_website, TimelessWebsiteWeb.Endpoint,
+  url: [host: "localhost", port: 4002, scheme: "http"],
   http: [ip: {127, 0, 0, 1}, port: 4002],
   secret_key_base: "cG1B1MUinwpJN/BFCktl9WEGGwlW9YoYediRCsnv7PHiQIsonsF+73DceMlJeu3J",
   server: false

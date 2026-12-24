@@ -11,12 +11,13 @@
 
 <section class="page-section">
   <div class="filter-bar" role="group" aria-label="Filter examples by category">
-    <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+    <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">All</button>
     <button
       :for={category <- @categories}
       type="button"
       class="filter-chip"
       data-filter={category}
+      aria-pressed="false"
     >
       {category}
     </button>

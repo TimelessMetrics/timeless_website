@@ -46,9 +46,18 @@ defmodule TimelessWebsiteWeb.DocsControllerTest do
     end
   end
 
-  test "unknown guide returns 404", %{conn: conn} do
+  test "unknown guide returns the custom 404 page", %{conn: conn} do
     conn = get(conn, ~p"/docs/does-not-exist")
-    assert html_response(conn, 404) =~ "Not Found"
+    html = html_response(conn, 404)
+    assert html =~ "This page has no telemetry"
+    assert html =~ "site-frame"
+  end
+
+  test "unknown route returns the custom 404 page with the site layout", %{conn: conn} do
+    conn = get(conn, "/definitely-not-a-page")
+    body = html_response(conn, 404)
+    assert body =~ "This page has no telemetry"
+    assert body =~ "site-frame"
   end
 
   test "examples page lists all casts", %{conn: conn} do

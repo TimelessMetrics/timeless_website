@@ -98,7 +98,10 @@ defmodule TimelessWebsite.Docs do
     raw = File.read!(path)
     {meta, body} = split_front_matter(raw)
     slug = Path.basename(path, ".md")
-    cast_ids = Regex.scan(~r/\{\{cast:([a-z0-9\-]+)\}\}/, body) |> Enum.map(&List.last/1)
+
+    cast_ids =
+      Regex.scan(~r/^\{\{cast:([a-z0-9\-]+)\}\}\s*$/m, body)
+      |> Enum.map(&List.last/1)
 
     %Doc{
       slug: slug,

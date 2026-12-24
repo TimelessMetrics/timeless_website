@@ -11,11 +11,16 @@ Phoenix application:
   and terminal recordings shipped in the release.
 - **Dark, modern UI** built with Tailwind CSS 4 and custom CSS.
 - **Full documentation** for every project in the family, written from each
-  repository's docs.
-- **18 asciinema recordings** covering SQLite, metrics, logs, traces, Phoenix,
+  repository's docs, plus a site architecture guide.
+- **19 asciinema recordings** covering SQLite, metrics, logs, traces, Phoenix,
   the stack, and accounting.
 - **A public example dashboard** at `/dashboard` powered by the same
   `timeless_phoenix` stack it documents, with live demo traffic.
+- **SEO and accessibility** — canonical/Open Graph/Twitter metadata with a
+  generated OG card, sitemap, custom themed 404/500 pages, skip link, focus
+  states, and mobile-friendly layout.
+- **CI** — GitHub Actions runs formatting, warnings-as-errors compile, and the
+  test suite.
 
 ## Project layout
 

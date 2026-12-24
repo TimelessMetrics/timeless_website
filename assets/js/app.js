@@ -132,7 +132,11 @@ function initCastFilter() {
   chips.forEach((chip) => {
     chip.addEventListener("click", () => {
       const filter = chip.dataset.filter
-      chips.forEach((other) => other.classList.toggle("is-active", other === chip))
+      chips.forEach((other) => {
+        const active = other === chip
+        other.classList.toggle("is-active", active)
+        other.setAttribute("aria-pressed", active ? "true" : "false")
+      })
 
       let visible = 0
       cards.forEach((card) => {

@@ -89,10 +89,9 @@ TimelessMetrics.write_batch(:metrics, [
 ### Text series
 
 String values use RLE + zstd compression — useful for values that rarely change
-(firmware versions, interface descriptions, `sysDescr`). The text-series helpers
-are part of the compatibility surface: on `engine: :libsql` the current release
-routes them through the numeric encoder, so prefer numeric series there unless
-you are on the legacy block engine.
+(firmware versions, interface descriptions, `sysDescr`). Text series are
+supported only on the legacy block engine: on the default libSQL engine the
+text helpers return `{:error, {:unsupported_engine, :text_series}}`.
 
 ```elixir
 TimelessMetrics.write_text(:metrics, "sysDescr", %{"host" => "router1"}, "Cisco IOS 15.2")

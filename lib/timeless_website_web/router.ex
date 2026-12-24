@@ -17,6 +17,10 @@ defmodule TimelessWebsiteWeb.Router do
     plug :accepts, ["json"]
   end
 
+  scope "/" do
+    get "/sitemap.xml", TimelessWebsiteWeb.SitemapController, :index
+  end
+
   scope "/", TimelessWebsiteWeb do
     pipe_through :browser
 

@@ -1,0 +1,17 @@
+<section class="page-hero error-page">
+  <div class="page-hero-inner">
+    <p class="eyebrow">500 · Server error</p>
+    <h1>Something went wrong.</h1>
+    <p class="page-lead">
+      The request failed on the server and the error has been logged. Try again in a moment, or
+      open the public dashboard to see what the site is doing.
+    </p>
+    <div class="hero-actions">
+      <.link navigate={~p"/"} class="btn btn-primary">Back to overview</.link>
+      <.link navigate={~p"/docs"} class="btn btn-secondary">Browse docs</.link>
+      <a href="/dashboard" target="_blank" rel="noopener" class="btn btn-ghost">
+        Open dashboard <span class="nav-ext">↗</span>
+      </a>
+    </div>
+  </div>
+</section>

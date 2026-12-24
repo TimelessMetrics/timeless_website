@@ -135,6 +135,33 @@ svg {
   flex-direction: column;
 }
 
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 300;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--indigo);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: #fff;
+}
+
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--indigo-pale);
+  outline-offset: 3px;
+}
+
+:where(button) {
+  font-family: inherit;
+}
+
 .site-main {
   flex: 1;
 }
@@ -2038,8 +2065,18 @@ svg {
     padding-top: 12px;
     padding-bottom: 8px;
   }
+  .site-actions {
+    margin-left: auto;
+  }
   .site-actions .nav-github {
     display: none;
+  }
+  .site-nav {
+    gap: 0;
+  }
+  .site-nav a {
+    padding: 7px 7px;
+    font-size: 0.8rem;
   }
   .hero {
     padding: 52px 0 56px;

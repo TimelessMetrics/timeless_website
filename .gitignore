@@ -45,3 +45,9 @@ npm-debug.log
 /priv/observability_test/
 /priv/log_stream/
 /priv/span_stream/
+
+# phx.digest output (built during deploy)
+/priv/static/cache_manifest.json
+/priv/static/**/*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].*
+/priv/static/**/*.gz
+/priv/static/vendor/asciinema-player/LICENSE-*

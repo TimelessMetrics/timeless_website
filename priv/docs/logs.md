@@ -16,10 +16,10 @@ compressed, searchable logs with zero external infrastructure. Logs are written
 to raw blocks, compacted with OpenZL (~12.8× on real logs), and indexed in
 SQLite for crash-safe persistence.
 
-The default engine is the shared libSQL extension (`timeless_sqlite_ext`)
-bundled with `timeless_metrics`/TimelessPhoenix. The index keeps level terms
-plus low-cardinality metadata keys; message substring search still scans
-message text inside matching blocks.
+The default engine for a standalone application is the legacy block engine;
+TimelessPhoenix configures it on the shared libSQL extension (`engine: :libsql`).
+The index keeps level terms plus low-cardinality metadata keys; message
+substring search still scans message text inside matching blocks.
 
 ## Install and configure
 
@@ -176,9 +176,8 @@ data-plane services for network APIs in a stack deployment.
 | GET | `/api/v1/flush` | Force buffer flush |
 | POST | `/api/v1/backup` | Online backup |
 
-> When mounting `TimelessLogs.HTTP` against an embedded libSQL store,
-> `/select/logsql/stats` is the reliable readiness check; stack deployments use
-> the Rust data-plane server for the full production HTTP surface.
+Both the legacy and libSQL engines start the configured HTTP server; you can
+also mount `{TimelessLogs.HTTP, port: 9428}` directly in your supervision tree.
 
 ### Ingest
 

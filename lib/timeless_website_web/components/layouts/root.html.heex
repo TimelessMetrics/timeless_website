@@ -6,15 +6,46 @@
     <meta name="csrf-token" content={get_csrf_token()} />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#050312" />
-    <meta
-      name="description"
-      content={
-        assigns[:page_description] ||
-          "Timeless — compressed metrics, logs, and traces inside SQLite/libSQL, an embedded Elixir and Phoenix observability stack, and process accounting history for Linux and the BEAM."
-      }
-    />
-    <title>{assigns[:page_title] || "Timeless"} · embedded observability</title>
+
+    <% page_title = assigns[:page_title] || "Timeless" %>
+    <% full_title =
+      if page_title == "Timeless",
+        do: "Timeless · embedded observability",
+        else: "#{page_title} · Timeless" %>
+    <% description =
+      assigns[:page_description] ||
+        "Timeless — compressed metrics, logs, and traces inside SQLite/libSQL, an embedded Elixir and Phoenix observability stack, and process accounting history for Linux and the BEAM." %>
+    <% base_url = String.trim_trailing(TimelessWebsiteWeb.Endpoint.url(), "/") %>
+    <% request_path =
+      case assigns[:conn] do
+        %Plug.Conn{request_path: path} when is_binary(path) -> path
+        _ -> "/"
+      end %>
+    <% canonical =
+      if request_path in ["", "/"], do: base_url <> "/", else: base_url <> request_path %>
+    <% og_image = base_url <> ~p"/images/og-image.png" %>
+
+    <meta name="description" content={description} />
+    <title>{full_title}</title>
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Timeless" />
+    <meta property="og:title" content={full_title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og_image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Timeless — telemetry inside your database" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={full_title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og_image} />
+
     <link rel="icon" type="image/svg+xml" href={~p"/favicon.svg"} />
+    <link rel="alternate icon" href={~p"/favicon.ico"} />
     <link rel="stylesheet" href={~p"/vendor/asciinema-player/asciinema-player.css"} />
     <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
     <script defer src={~p"/vendor/asciinema-player/asciinema-player.min.js"}>

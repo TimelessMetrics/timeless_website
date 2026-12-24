@@ -25,6 +25,7 @@ CASTS=(
   logs-http
   traces-embedded
   traces-subscriptions
+  traces-http
   phoenix-doctor
   phoenix-dashboards
   stack-overview

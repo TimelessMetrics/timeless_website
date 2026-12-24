@@ -88,6 +88,14 @@ defmodule TimelessWebsite.Casts do
       doc: "traces"
     },
     %{
+      id: "traces-http",
+      title: "OTLP JSON ingest and Jaeger-compatible HTTP queries",
+      description:
+        "Mount TimelessTraces.HTTP, post an OTLP JSON span, flush, then query services and a trace through the Jaeger-compatible endpoints.",
+      category: "Traces",
+      doc: "traces"
+    },
+    %{
       id: "traces-subscriptions",
       title: "Live tail for spans",
       description:
