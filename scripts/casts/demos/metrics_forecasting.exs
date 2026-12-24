@@ -12,7 +12,10 @@ ext = Application.app_dir(:timeless_metrics, "priv/native/timeless_sqlite_ext.so
     strategy: :one_for_one
   )
 
-step = fn title -> IO.puts("\n\e[1;34m#{title}\e[0m") end
+step = fn title ->
+  Process.sleep(600)
+  IO.puts("\n\e[1;34m#{title}\e[0m")
+end
 
 step.("1. Seed 36 hours of 5-minute samples with a daily cycle")
 now = System.os_time(:second)
@@ -29,6 +32,7 @@ points =
 
 :ok = TimelessMetrics.write_batch(:metrics, points)
 IO.puts("Wrote #{length(points)} samples over 36 hours.")
+Process.sleep(1400)
 
 step.("2. Forecast the next 6 hours")
 
@@ -43,6 +47,7 @@ step.("2. Forecast the next 6 hours")
 [r | _] = results
 IO.puts("Historical points: #{length(r.data)} | forecast points: #{length(r.forecast)}")
 IO.inspect(Enum.take(r.forecast, 4), label: "first forecast points")
+Process.sleep(1600)
 
 step.("3. Detect anomalies (sensitivity: :high)")
 
@@ -57,6 +62,7 @@ step.("3. Detect anomalies (sensitivity: :high)")
 flagged = Enum.filter(analysis.analysis, & &1.anomaly)
 IO.puts("Analyzed #{length(analysis.analysis)} buckets, #{length(flagged)} flagged as anomalies")
 IO.inspect(Enum.take(flagged, 3))
+Process.sleep(1600)
 
 step.("4. Low-level forecast API")
 
@@ -69,5 +75,6 @@ step.("4. Low-level forecast API")
 
 IO.puts("Direct Forecast.predict/2 returned #{length(predictions)} predicted points")
 IO.inspect(Enum.take(predictions, 3))
+Process.sleep(1400)
 
 IO.puts("\n\e[32mDone\e[0m")

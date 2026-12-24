@@ -11,7 +11,7 @@ cp "$EXT" ./libtimeless_ext.so
 printf '\033[1;32m$\033[0m sqlite3 -box telemetry.db\n'
 sleep 0.4
 
-python3 "$DIR/pty_drive.py" --delay 0.5 --cols 110 -- sqlite3 -box telemetry.db <<'EOF'
+python3 "$DIR/pty_drive.py" --delay 1.1 --cols 110 -- sqlite3 -box telemetry.db <<'EOF'
 .prompt "sqlite> "
 .load ./libtimeless_ext
 CREATE VIRTUAL TABLE metrics USING timeless_metrics;
@@ -34,3 +34,4 @@ INSERT INTO traces(traces) VALUES ('flush');
 SELECT hex(trace_id) AS trace, name, duration_ns FROM traces;
 .quit
 EOF
+sleep 1.5

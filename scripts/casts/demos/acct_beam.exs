@@ -60,11 +60,16 @@ Logger.configure(level: :emergency)
     history: 5000
   )
 
+Process.sleep(700)
 IO.puts("\n\e[1;34m1. What this node lets the collector see\e[0m\n")
 TimelessBeamAcct.check(records: :all, traces: true)
+Process.sleep(2000)
 
+Process.sleep(600)
 IO.puts("\n\e[1;34m2. Run short-lived tasks and two nested job trees\e[0m\n")
 IO.puts("Spawning 12 tasks (every 3rd exits abnormally) and 2 jobs with 3 child tasks each...")
+
+Process.sleep(900)
 
 for i <- 1..12 do
   Task.Supervisor.start_child(DemoTaskSupervisor, DemoWork, :run_task, [i])
@@ -80,14 +85,18 @@ Process.sleep(2_500)
 TimelessBeamAcct.tick()
 Process.sleep(400)
 
+Process.sleep(700)
 IO.puts("\n\e[1;34m3. Top processes at the last sweep\e[0m\n")
 TimelessBeamAcct.top(n: 6)
+Process.sleep(1500)
 
 IO.puts("\n\e[1;34m4. Accounting records for processes that ended\e[0m\n")
 TimelessBeamAcct.exits(since: "-1m", limit: 8, group: "DemoWork.run_task/1")
+Process.sleep(1500)
 
 IO.puts("\n\e[1;34m5. A job tree: each request/task as the tree of processes it was\e[0m\n")
 TimelessBeamAcct.trees(since: "-1m", limit: 2, group: "DemoWork.job/1")
+Process.sleep(2200)
 
 IO.puts("\n\e[1;34m6. Collector status\e[0m\n")
 status = TimelessBeamAcct.status()
@@ -101,6 +110,8 @@ IO.inspect(%{
   },
   sink: status.writer.sink
 })
+
+Process.sleep(1500)
 
 TimelessBeamAcct.stop()
 IO.puts("\n\e[32mDone\e[0m")

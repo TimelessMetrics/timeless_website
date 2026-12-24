@@ -32,3 +32,4 @@ p "podman run -d --name timeless-stack -e SECRET_KEY_BASE=\"\$(openssl rand -bas
   -p 5556:5556 -p 8428:8428 -p 9428:9428 -p 10428:10428 -v timeless_data:/data \\
   $IMAGE"
 printf '  mounted data: /data  (metrics, logs, traces, UI database)\n'
+sleep 1.5

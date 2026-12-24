@@ -35,3 +35,4 @@ sleep 0.3
 p "curl -s http://127.0.0.1:19428/select/logsql/stats | python3 -m json.tool"
 curl -s http://127.0.0.1:19428/select/logsql/stats | python3 -m json.tool
 sleep 0.4
+sleep 1.5

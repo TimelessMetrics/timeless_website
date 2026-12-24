@@ -9,3 +9,4 @@ sleep 0.4
 OBSERVABILITY_DATA_DIR="$STORE" DEMO_TRAFFIC=false OTEL_BSP_SCHEDULE_DELAY_MILLIS=100 MIX_ENV=dev \
   mix run scripts/casts/demos/phoenix_dashboards.exs 2>&1 \
   | sed -n '/== Dashboard data/,$p'
+sleep 1.5

@@ -38,6 +38,7 @@ function initCasts() {
         fit: "width",
         theme: "dracula",
         idleTimeLimit: 2,
+        speed: 0.85,
         preload: true,
         poster: "npt:0:01",
         terminalFontSize: "small",

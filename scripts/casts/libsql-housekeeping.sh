@@ -11,7 +11,7 @@ cp "$EXT" ./libtimeless_ext.so
 printf '\033[1;32m$\033[0m sqlite3 -box housekeeping.db\n'
 sleep 0.4
 
-python3 "$DIR/pty_drive.py" --delay 0.5 --cols 110 -- sqlite3 -box housekeeping.db <<'EOF'
+python3 "$DIR/pty_drive.py" --delay 1.0 --cols 110 -- sqlite3 -box housekeeping.db <<'EOF'
 .prompt "sqlite> "
 .load ./libtimeless_ext
 PRAGMA auto_vacuum = INCREMENTAL;
@@ -30,3 +30,4 @@ INSERT INTO metrics(metrics) VALUES ('prune:' || (unixepoch() - 30*86400));
 SELECT 'metrics maintenance complete' AS status;
 .quit
 EOF
+sleep 1.5

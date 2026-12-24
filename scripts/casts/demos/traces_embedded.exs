@@ -18,11 +18,15 @@ Application.put_env(:opentelemetry, :resource, %{
 
 require OpenTelemetry.Tracer, as: Tracer
 
-step = fn title -> IO.puts("\n\e[1;34m#{title}\e[0m") end
+step = fn title ->
+  Process.sleep(600)
+  IO.puts("\n\e[1;34m#{title}\e[0m")
+end
 
 show = fn label, value ->
   IO.puts("iex> #{label}")
   IO.inspect(value)
+  Process.sleep(1400)
 end
 
 show_result = fn label, {:ok, result} ->
@@ -41,6 +45,8 @@ show_result = fn label, {:ok, result} ->
         }
       end)
   })
+
+  Process.sleep(1400)
 end
 
 step.("1. Emit OpenTelemetry spans through the SDK")
@@ -95,6 +101,8 @@ IO.inspect(
     %{name: s.name, status: s.status, duration_ms: Float.round(s.duration_ns / 1_000_000, 2)}
   end)
 )
+
+Process.sleep(1400)
 
 step.("5. Slow-span filter")
 

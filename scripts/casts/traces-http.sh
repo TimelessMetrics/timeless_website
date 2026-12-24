@@ -61,3 +61,4 @@ sleep 0.3
 p "curl -s http://127.0.0.1:10429/select/jaeger/api/traces/abc123def456789012345678abcdef01 | python3 -m json.tool"
 curl -s http://127.0.0.1:10429/select/jaeger/api/traces/abc123def456789012345678abcdef01 | python3 -m json.tool
 sleep 0.4
+sleep 1.5

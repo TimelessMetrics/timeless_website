@@ -10,21 +10,31 @@ Application.put_env(:timeless_logs, :flush_interval, 60_000)
 {:ok, _} = Application.ensure_all_started(:timeless_logs)
 require Logger
 
-step = fn title -> IO.puts("\n\e[1;34m#{title}\e[0m") end
+step = fn title ->
+  Process.sleep(600)
+  IO.puts("\n\e[1;34m#{title}\e[0m")
+end
 
 show = fn label, value ->
   IO.puts("iex> #{label}")
   IO.inspect(value)
+  Process.sleep(1400)
 end
 
 step.("1. Logger output is captured by the TimelessLogs handler")
 Logger.info("user signed in", service: "web", user_id: "u_1042")
+Process.sleep(350)
 Logger.debug("cache lookup", service: "web", cache: "session", key: "sess:abc")
+Process.sleep(350)
 Logger.warning("slow query detected", service: "api", duration_ms: 850, table: "orders")
+Process.sleep(350)
 Logger.error("payment declined", service: "payments", status: "402", reason: "card_expired")
+Process.sleep(350)
 Logger.error("upstream timeout", service: "api", status: "504", timeout_ms: 5000)
+Process.sleep(350)
 Process.sleep(150)
 IO.puts("Logged 5 entries with structured metadata.")
+Process.sleep(900)
 
 step.("2. Flush and query")
 show.("TimelessLogs.flush()", TimelessLogs.flush())

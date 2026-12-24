@@ -12,7 +12,7 @@ cp "$LIBSQL/tools/demogen/ext/target/release/libtimeless_demogen.so" ./libtimele
 printf '\033[1;32m$\033[0m sqlite3 -box demo.db\n'
 sleep 0.4
 
-python3 "$DIR/pty_drive.py" --delay 0.5 --startup 0.8 --cols 110 -- sqlite3 -box demo.db <<'EOF'
+python3 "$DIR/pty_drive.py" --delay 1.0 --startup 1.0 --cols 110 -- sqlite3 -box demo.db <<'EOF'
 .prompt "sqlite> "
 .load ./libtimeless_ext
 .load ./libtimeless_demogen
@@ -27,3 +27,4 @@ SELECT key, value FROM timeless_stats('spans')
  WHERE key LIKE 'compression_%' OR key IN ('total_spans','bytes_on_disk');
 .quit
 EOF
+sleep 1.5

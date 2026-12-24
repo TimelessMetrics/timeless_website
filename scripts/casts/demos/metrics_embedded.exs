@@ -12,11 +12,15 @@ Application.put_env(:timeless_metrics, :engine, :libsql)
     strategy: :one_for_one
   )
 
-step = fn title -> IO.puts("\n\e[1;34m#{title}\e[0m") end
+step = fn title ->
+  Process.sleep(500)
+  IO.puts("\n\e[1;34m#{title}\e[0m")
+end
 
 show = fn label, value ->
   IO.puts("iex> #{label}")
   IO.inspect(value)
+  Process.sleep(1200)
 end
 
 now = System.os_time(:second)

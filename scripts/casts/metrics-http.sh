@@ -44,3 +44,4 @@ p "curl -s 'http://127.0.0.1:18429/api/v1/export?metric=cpu_usage&from=-1h'"
 curl -s 'http://127.0.0.1:18429/api/v1/export?metric=cpu_usage&from=-1h'
 echo
 sleep 0.4
+sleep 1.5

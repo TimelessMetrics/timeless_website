@@ -43,3 +43,4 @@ sleep 0.4
 p "timeless-acct trees --data-dir \"\$STORE\" --since -1m --comm ls --width 56"
 timeless-acct trees --data-dir "$STORE" --since -1m --comm ls --width 56
 sleep 0.5
+sleep 1.5
