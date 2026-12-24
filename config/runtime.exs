@@ -13,8 +13,19 @@ config :timeless_website,
   observability_data_dir: System.get_env("OBSERVABILITY_DATA_DIR", default_data_dir),
   demo_traffic: System.get_env("DEMO_TRAFFIC", default_demo_traffic) in ["true", "1", "yes"]
 
+parse_ip = fn value ->
+  value
+  |> String.split(".")
+  |> Enum.map(&String.to_integer/1)
+  |> List.to_tuple()
+end
+
+bind_ip = System.get_env("PHX_IP")
+
 config :timeless_website, TimelessWebsiteWeb.Endpoint,
-  http: [port: String.to_integer(System.get_env("PORT", "4000"))]
+  http:
+    [port: String.to_integer(System.get_env("PORT", "4000"))] ++
+      if(bind_ip, do: [ip: parse_ip.(bind_ip)], else: [])
 
 if config_env() == :dev do
   config :timeless_website, TimelessWebsiteWeb.Endpoint,
@@ -40,13 +51,6 @@ if config_env() == :prod do
   host = System.get_env("PHX_HOST") || "timelessmetrics.com"
   port = String.to_integer(System.get_env("PORT") || "5880")
   bind_ip = System.get_env("PHX_IP") || "0.0.0.0"
-
-  parse_ip = fn value ->
-    value
-    |> String.split(".")
-    |> Enum.map(&String.to_integer/1)
-    |> List.to_tuple()
-  end
 
   config :timeless_website, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
