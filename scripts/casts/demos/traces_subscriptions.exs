@@ -18,13 +18,13 @@ IO.puts("Subscribing: TimelessTraces.subscribe(status: :error)")
 
 IO.puts("Emitting one ok span (filtered out) and one error span (delivered)...")
 
-Tracer.with_span "job.sync", attributes: %{"job.type" => "sync", "service.name" => "worker"} do
+Tracer.with_span "job.sync", attributes: %{"job.type" => "sync"} do
   Process.sleep(10)
 end
 
 Task.start(fn ->
   Tracer.with_span "job.charge_failed",
-    attributes: %{"job.type" => "charge", "service.name" => "worker"} do
+    attributes: %{"job.type" => "charge"} do
     Process.sleep(15)
     Tracer.set_status(:error, "card declined")
   end
@@ -37,7 +37,7 @@ receive do
     IO.inspect(%{
       name: span.name,
       status: span.status,
-      service: span.attributes["service.name"],
+      service: span.resource["service.name"],
       duration_ns: span.duration_ns
     })
 after

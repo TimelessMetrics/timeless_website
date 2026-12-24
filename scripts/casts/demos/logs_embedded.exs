@@ -9,7 +9,6 @@ Application.put_env(:timeless_logs, :data_dir, dir)
 Application.put_env(:timeless_logs, :flush_interval, 60_000)
 {:ok, _} = Application.ensure_all_started(:timeless_logs)
 require Logger
-:logger.add_handler(TimelessLogs.Handler.handler_id(), TimelessLogs.Handler, %{level: :all})
 
 step = fn title -> IO.puts("\n\e[1;34m#{title}\e[0m") end
 

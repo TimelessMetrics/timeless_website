@@ -45,24 +45,21 @@ end
 
 step.("1. Emit OpenTelemetry spans through the SDK")
 
-service = %{"service.name" => "checkout-service", "host.name" => "demo-host"}
-
 Tracer.with_span "GET /checkout",
-  attributes:
-    Map.merge(service, %{
-      "http.method" => "GET",
-      "http.route" => "/checkout",
-      "http.status_code" => 200
-    }) do
+  attributes: %{
+    "http.method" => "GET",
+    "http.route" => "/checkout",
+    "http.status_code" => 200
+  } do
   Process.sleep(30)
 
   Tracer.with_span "SELECT orders",
-    attributes: Map.merge(service, %{"db.system" => "postgresql", "db.sql.table" => "orders"}) do
+    attributes: %{"db.system" => "postgresql", "db.sql.table" => "orders"} do
     Process.sleep(12)
   end
 
   Tracer.with_span "POST payments/charge",
-    attributes: Map.merge(service, %{"http.method" => "POST", "rpc.system" => "grpc"}) do
+    attributes: %{"http.method" => "POST", "rpc.system" => "grpc"} do
     Process.sleep(50)
     Tracer.set_status(:error, "upstream timeout")
   end
