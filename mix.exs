@@ -39,10 +39,7 @@ defmodule TimelessWebsite.MixProject do
       {:phoenix_live_dashboard, "~> 0.8"},
       {:esbuild, "~> 0.10", runtime: Mix.env() == :dev},
       {:tailwind, "~> 0.5", runtime: Mix.env() == :dev},
-      # 2.0.4 lists timeless_logs/traces as included applications as well as
-      # regular deps, which Mix releases reject; fixed in v2.0.5. The v2.0.5
-      # Hex publish is pending, so track the GitHub tag until it is on Hex.
-      {:timeless_phoenix, github: "awksedgreep/timeless_phoenix", tag: "v2.0.5"},
+      {:timeless_phoenix, "~> 2.0.5"},
       {:mdex, "~> 0.13"},
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
