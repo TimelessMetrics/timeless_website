@@ -39,6 +39,15 @@ defmodule TimelessWebsiteWeb.PageControllerTest do
     assert File.read!(path) |> binary_part(0, 8) == <<137, 80, 78, 71, 13, 10, 26, 10>>
   end
 
+  test "GET / serves the favicon assets", %{conn: conn} do
+    conn = get(conn, "/favicon.svg")
+    assert response(conn, 200) =~ "<svg"
+
+    conn = get(conn, "/favicon.ico")
+    body = response(conn, 200)
+    assert binary_part(body, 0, 4) == <<0, 0, 1, 0>>
+  end
+
   test "GET /health returns ok", %{conn: conn} do
     conn = get(conn, ~p"/health")
     assert response(conn, 200) == "ok\n"

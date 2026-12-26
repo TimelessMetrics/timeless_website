@@ -25,6 +25,7 @@ defmodule TimelessWebsiteWeb.Endpoint do
     from: :timeless_website,
     gzip: not code_reloading?,
     only: TimelessWebsiteWeb.static_paths(),
+    only_matching: ~w(favicon),
     raise_on_missing_only: code_reloading?
 
   # Code reloading can be explicitly enabled under the
