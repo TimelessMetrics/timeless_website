@@ -10,6 +10,8 @@ defmodule TimelessWebsiteWeb.PageControllerTest do
     assert html =~ "timeless_phoenix"
     assert html =~ "timeless-acct"
     assert html =~ "timeless_beam_acct"
+    assert html =~ "~14.8×"
+    assert html =~ "~18.9×"
     assert html =~ "/dashboard"
     assert html =~ "/casts/libsql-tour.cast"
     assert html =~ ~s(property="og:title")

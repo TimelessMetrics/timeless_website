@@ -13,7 +13,7 @@ docs_url: https://hexdocs.pm/timeless_logs
 
 Add one dependency, configure a data directory, and your application gets
 compressed, searchable logs with zero external infrastructure. Logs are written
-to raw blocks, compacted with OpenZL (~12.8× on real logs), and indexed in
+to raw blocks, compacted with OpenZL (~15.0× on real logs), and indexed in
 SQLite for crash-safe persistence.
 
 The default engine for a standalone application is the legacy block engine;

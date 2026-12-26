@@ -25,9 +25,9 @@ One loadable extension registers three virtual table types:
 
 | Table type | Stores | Timestamp unit | Compression on realistic data |
 |---|---|---|---|
-| `timeless_metrics` | numeric time series | seconds | ~8× |
-| `timeless_logs` | structured log entries | milliseconds | ~12.8× |
-| `timeless_traces` | OpenTelemetry spans | nanoseconds | ~10× |
+| `timeless_metrics` | numeric time series | seconds | ~18.9× |
+| `timeless_logs` | structured log entries | milliseconds | ~15.0× |
+| `timeless_traces` | OpenTelemetry spans | nanoseconds | ~12.9× |
 
 You create tables with ordinary SQL:
 

@@ -260,18 +260,18 @@ put a prune (and maybe an optimize) in the same cron job as your backup.
 ## Compression report
 
 The repo's `timeless_demo` generator seeds a realistic fleet into its own
-tables and streams progress plus a storage report comparing raw bytes,
-compressed blocks, indexes, and total file size. On the demo fleet:
+tables and streams progress plus a storage report comparing raw bytes and
+compressed blocks. With compacted 2,048-point metric chunks (37.1M rows total):
 
 ```text
-  metrics     29,700,000 samples  raw    475 MB -> stored   59.7 MB  (  8.0x, 2.0 B/sample)
-  logs         5,000,000 entries  raw    541 MB -> stored   42.2 MB  ( 12.8x, 8.4 B/entry)
-  traces       2,880,684 spans    raw    721 MB -> stored   80.2 MB  (  9.0x, 27.8 B/span)
-  total    raw 1737 MB -> stored 182 MB (9.5x); indexes 75.0 MB
+  metrics     29,196,288 samples  raw    467 MB -> stored   24.7 MB  ( 18.9x, 0.8 B/sample)
+  logs         5,000,000 entries  raw    542 MB -> stored   36.2 MB  ( 15.0x, 7.2 B/entry)
+  traces       2,880,684 spans    raw    719 MB -> stored   55.8 MB  ( 12.9x, 19.4 B/span)
+  total    raw 1728 MB -> stored 117 MB (14.8x)
 ```
 
-The report counts data blocks only; indexes and file size are listed separately
-so compression claims stay honest.
+The report counts data blocks only; indexes, WAL, and SQLite page overhead are
+excluded from every stored size and ratio.
 
 {{cast:libsql-compression}}
 

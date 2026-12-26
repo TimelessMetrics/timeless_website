@@ -36,8 +36,8 @@
           <span>virtual tables, one extension</span>
         </div>
         <div class="stat">
-          <strong>~9.5×</strong>
-          <span>compression on 37.6M rows</span>
+          <strong>~14.8×</strong>
+          <span>compression on 37.1M rows</span>
         </div>
         <div class="stat">
           <strong>1 file</strong>
@@ -60,10 +60,10 @@
 <span class="t-prompt">sqlite&gt;</span> SELECT count(*), max(ts) FROM metrics;
 <span class="t-out"> 29700000 | 1790000000</span>
 
-<span class="t-ok">metrics  29.7M samples  475 MB →  59.7 MB   ( 8.0×)</span>
-<span class="t-ok">logs      5.0M entries  541 MB →  42.2 MB   (12.8×)</span>
-<span class="t-ok">traces    2.9M spans    721 MB →  80.2 MB   ( 9.0×)</span>
-<span class="t-out">total    1737 MB raw   → 182 MB stored   ( 9.5×)</span></code></pre>
+<span class="t-ok">metrics  29.2M samples  467 MB →  24.7 MB   (18.9×)</span>
+<span class="t-ok">logs      5.0M entries  542 MB →  36.2 MB   (15.0×)</span>
+<span class="t-ok">traces    2.9M spans    719 MB →  55.8 MB   (12.9×)</span>
+<span class="t-out">total    1728 MB raw   → 117 MB stored   (14.8×)</span></code></pre>
       </div>
       <div class="hero-float-card">
         <span class="float-dot"></span>
@@ -100,7 +100,7 @@
           forecasting, scraping, and Prometheus/VictoriaMetrics-compatible APIs.
         </p>
         <ul class="signal-list">
-          <li>~8× compression on realistic fleets</li>
+          <li>~18.9× compression on realistic fleets</li>
           <li>SQL queries or Elixir/PromQL API</li>
         </ul>
         <.link navigate={~p"/docs/metrics"} class="inline-link">Metrics guide <span>→</span></.link>
@@ -118,7 +118,7 @@
           and searchable by level, message, metadata, and time.
         </p>
         <ul class="signal-list">
-          <li>~12.8× compression with OpenZL</li>
+          <li>~15.0× compression with OpenZL</li>
           <li>Live tail subscriptions and VictoriaLogs HTTP API</li>
         </ul>
         <.link navigate={~p"/docs/logs"} class="inline-link">Logs guide <span>→</span></.link>
@@ -140,7 +140,7 @@
           trace-id lookups, attribute indexes, and a Jaeger/OTLP-compatible query API.
         </p>
         <ul class="signal-list">
-          <li>~10× compression on rich spans</li>
+          <li>~12.9× compression on rich spans</li>
           <li>Waterfall reassembly and live span subscriptions</li>
         </ul>
         <.link navigate={~p"/docs/traces"} class="inline-link">Traces guide <span>→</span></.link>

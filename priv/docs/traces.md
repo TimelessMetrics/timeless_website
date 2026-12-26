@@ -13,7 +13,7 @@ docs_url: https://hexdocs.pm/timeless_traces
 applications.**
 
 TimelessTraces receives spans directly from the OpenTelemetry Erlang SDK (no
-HTTP, no protobuf hop), compresses them with OpenZL columnar blocks (~10× on
+HTTP, no protobuf hop), compresses them with OpenZL columnar blocks (~12.9× on
 rich spans), and indexes them for trace-level and span-level queries. Zero
 external infrastructure is required.
 

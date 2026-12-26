@@ -171,7 +171,10 @@ UI: `GET /` (built-in dashboard), `GET /chart` (SVG chart), `GET /health`.
 
 | Data set | Rows | Raw | Stored | Ratio |
 |---|---:|---:|---:|---:|
-| Metrics | 29,700,000 samples | 475 MB | 59.7 MB | 8.0× |
-| Logs | 5,000,000 entries | 541 MB | 42.2 MB | 12.8× |
-| Traces | 2,880,684 spans | 721 MB | 80.2 MB | 9.0× |
-| **Total** | **37.6M rows** | **1737 MB** | **182 MB** | **9.5×** |
+| Metrics | 29,196,288 samples | 467 MB | 24.7 MB | 18.9× |
+| Logs | 5,000,000 entries | 542 MB | 36.2 MB | 15.0× |
+| Traces | 2,880,684 spans | 719 MB | 55.8 MB | 12.9× |
+| **Total** | **37.1M rows** | **1728 MB** | **117 MB** | **14.8×** |
+
+Stored bytes count compressed data blocks only; indexes, WAL, and SQLite page
+overhead are excluded.

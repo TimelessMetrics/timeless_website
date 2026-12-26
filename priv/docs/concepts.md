@@ -28,26 +28,26 @@ Data is stored in compressed **blocks** per series or per time chunk.
 
 - Metrics use Gorilla-style compressed time series. Each distinct
   `(name, labels)` pair is its own series, so one host's data never dilutes
-  another's compression. Real-world fleets land around **8×**; regular data
-  compresses much better.
+  another's compression. Typical fleets land around **18.9×** once chunks
+  compact to the 2,048-point target; short or noisy chunks compress less.
 - Logs use OpenZL-compressed blocks plus a SQLite index. The default OpenZL
-  level 9 balances speed and compression at roughly **12.8×**.
+  level 9 balances speed and compression at roughly **15.0×**.
 - Traces use OpenZL columnar blocks and a trace-id index, averaging about
-  **10×** on rich spans.
+  **12.9×** on rich spans.
 
-The demogen tour in the repo seeds 37.6 million rows — 29.7M metric samples,
-5M logs, 2.88M spans — and reports:
+The demogen tour in the repo seeds 37.1 million rows — 29.2M metric samples in
+full 2,048-point chunks, 5M logs, 2.88M spans — and reports:
 
 ```text
-metrics  29,700,000 samples  raw   475 MB -> stored  59.7 MB  ( 8.0x)
-logs      5,000,000 entries  raw   541 MB -> stored  42.2 MB  (12.8x)
-traces    2,880,684 spans    raw   721 MB -> stored  80.2 MB  ( 9.0x)
-total    raw 1737 MB -> stored 182 MB (9.5x); indexes 75.0 MB
+metrics  29,196,288 samples  raw   467 MB -> stored  24.7 MB  (18.9x)
+logs      5,000,000 entries  raw   542 MB -> stored  36.2 MB  (15.0x)
+traces    2,880,684 spans    raw   719 MB -> stored  55.8 MB  (12.9x)
+total    raw 1728 MB -> stored 117 MB (14.8x)
 ```
 
 The compression ratio reported by the dashboards and stats APIs has a strict
 definition: **raw ingested bytes vs stored data-block bytes**. Indexes, WAL,
-and whole-file size are reported separately.
+and whole-file size are excluded from every stored figure and ratio above.
 
 ## Buffering and durability
 
