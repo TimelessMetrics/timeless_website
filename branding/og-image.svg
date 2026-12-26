@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070418"/>
+      <stop offset="52%" stop-color="#050312"/>
+      <stop offset="100%" stop-color="#030210"/>
+    </linearGradient>
+    <radialGradient id="glowTop" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.34"/>
+      <stop offset="45%" stop-color="#6366f1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#030210" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowLeft" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#030210" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBottom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4c1d95" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#030210" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="markGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="headline" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="55%" stop-color="#a5b4fc"/>
+      <stop offset="100%" stop-color="#f3f1ff"/>
+    </linearGradient>
+    <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#818cf8" fill-opacity="0.11"/>
+    </pattern>
+    <mask id="dotsMask">
+      <rect width="1200" height="630" fill="url(#dotFade)"/>
+    </mask>
+    <linearGradient id="dotFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="white" stop-opacity="0.25"/>
+      <stop offset="55%" stop-color="white" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)" mask="url(#dotsMask)"/>
+  <ellipse cx="1010" cy="90" rx="430" ry="360" fill="url(#glowTop)"/>
+  <ellipse cx="60" cy="590" rx="430" ry="300" fill="url(#glowLeft)"/>
+  <ellipse cx="620" cy="680" rx="520" ry="260" fill="url(#glowBottom)"/>
+
+  <circle cx="1010" cy="260" r="250" fill="none" stroke="#818cf8" stroke-opacity="0.07" stroke-width="1.5"/>
+  <circle cx="1010" cy="260" r="380" fill="none" stroke="#818cf8" stroke-opacity="0.04" stroke-width="1"/>
+
+  <!-- mark + wordmark -->
+  <circle cx="120" cy="101" r="88" fill="url(#markGlow)"/>
+  <g transform="translate(120 101) scale(3.7) translate(-14 -8)">
+    <path d="M8 2C4.5 2 2 4.7 2 8s2.5 6 6 6c2.2 0 4-1.2 5.5-3L14 10.5l.5.5c1.5 1.8 3.3 3 5.5 3 3.5 0 6-2.7 6-6s-2.5-6-6-6c-2.2 0-4 1.2-5.5 3L14 5.5 13.5 5C12 3.2 10.2 2 8 2z"
+      fill="none" stroke="#6366f1" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8 2C4.5 2 2 4.7 2 8s2.5 6 6 6c2.2 0 4-1.2 5.5-3L14 10.5l.5.5c1.5 1.8 3.3 3 5.5 3 3.5 0 6-2.7 6-6s-2.5-6-6-6c-2.2 0-4 1.2-5.5 3L14 5.5 13.5 5C12 3.2 10.2 2 8 2z"
+      fill="none" stroke="url(#mark)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="192" y="113" font-family="Noto Sans" font-weight="700" font-size="34" letter-spacing="10" fill="#f3f1ff">TIMELESS</text>
+
+  <!-- eyebrow -->
+  <circle cx="86" cy="170" r="10" fill="#34d399" fill-opacity="0.16"/>
+  <circle cx="86" cy="170" r="4" fill="#34d399"/>
+  <text x="104" y="176" font-family="Noto Sans" font-weight="600" font-size="15.5" letter-spacing="4.2" fill="#c4b5fd">SQLITE-NATIVE OBSERVABILITY</text>
+
+  <!-- headline -->
+  <text x="80" y="278" font-family="Noto Sans" font-weight="700" font-size="62" letter-spacing="-1.2" fill="#f3f1ff">Telemetry that lives <tspan fill="#a5b4fc">inside</tspan></text>
+  <text x="80" y="354" font-family="Noto Sans" font-weight="700" font-size="62" letter-spacing="-1.2" fill="url(#headline)">your database.</text>
+
+  <!-- subhead -->
+  <text x="80" y="412" font-family="Noto Sans" font-weight="400" font-size="20" fill="#c2c0e0">Compressed metrics, logs, and traces in one SQLite/libSQL file — the</text>
+  <text x="80" y="443" font-family="Noto Sans" font-weight="400" font-size="20" fill="#c2c0e0">embedded Elixir &amp; Phoenix stack, and accounting history for Linux and</text>
+  <text x="80" y="474" font-family="Noto Sans" font-weight="400" font-size="20" fill="#c2c0e0">the BEAM.</text>
+
+  <!-- stat cards -->
+  <g>
+    <rect x="80" y="520" width="190" height="70" rx="10" fill="#0b0721" fill-opacity="0.72" stroke="#818cf8" stroke-opacity="0.18"/>
+    <text x="98" y="550" font-family="Noto Sans" font-weight="700" font-size="19" fill="#f3f1ff">3 virtual tables</text>
+    <text x="98" y="574" font-family="Noto Sans" font-weight="400" font-size="13.5" fill="#8b90b6">one extension</text>
+
+    <rect x="286" y="520" width="272" height="70" rx="10" fill="#0b0721" fill-opacity="0.72" stroke="#818cf8" stroke-opacity="0.18"/>
+    <text x="304" y="550" font-family="Noto Sans" font-weight="700" font-size="19" fill="#f3f1ff">14.8× compression</text>
+    <text x="304" y="574" font-family="Noto Sans" font-weight="400" font-size="13.5" fill="#8b90b6">37.1M rows in 117 MB</text>
+
+    <rect x="574" y="520" width="190" height="70" rx="10" fill="#0b0721" fill-opacity="0.72" stroke="#818cf8" stroke-opacity="0.18"/>
+    <text x="592" y="550" font-family="Noto Sans" font-weight="700" font-size="19" fill="#f3f1ff">1 file</text>
+    <text x="592" y="574" font-family="Noto Sans" font-weight="400" font-size="13.5" fill="#8b90b6">no server, no daemon</text>
+  </g>
+
+  <text x="1120" y="578" text-anchor="end" font-family="Liberation Mono" font-size="15" letter-spacing="1.8" fill="#8b90b6" fill-opacity="0.85">timelessmetrics.com</text>
+</svg>
