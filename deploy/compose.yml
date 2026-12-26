@@ -1,9 +1,16 @@
 services:
   app:
+    image: ghcr.io/timelessmetrics/timeless_website:latest
     build:
       context: ..
       dockerfile: Dockerfile
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5880/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
     ports:
       - "127.0.0.1:5880:5880"
     environment:

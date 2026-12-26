@@ -44,7 +44,7 @@ RUN mix release
 FROM ${RUNNER_IMAGE} AS final
 
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends ca-certificates libstdc++6 openssl libncurses6 locales libsqlite3-0 \
+  && apt-get install -y --no-install-recommends ca-certificates curl libstdc++6 openssl libncurses6 locales libsqlite3-0 \
   && rm -rf /var/lib/apt/lists/*
 
 RUN sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen \
@@ -64,5 +64,8 @@ COPY --from=builder --chown=nobody:root /app/_build/${MIX_ENV}/rel/timeless_webs
 USER nobody
 
 EXPOSE 5880
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:5880/health || exit 1
 
 CMD /app/bin/server

@@ -38,6 +38,13 @@ Set:
   `openssl rand -base64 64`
 - `DEMO_TRAFFIC=true` keeps the public dashboard populated with demo requests
 
+> **Prebuilt image:** GitHub Actions publishes
+> `ghcr.io/timelessmetrics/timeless_website:latest` on pushes to `main`. The
+> compose file has both `image` and `build`; the procedure below builds on the
+> server, or you can `sudo podman-compose pull` and run the published image.
+> Every published image is smoke-tested against `/health`, `/`, `/docs`, and a
+> cast asset in the container workflow.
+
 ## 4. Build and start the app
 
 ```bash

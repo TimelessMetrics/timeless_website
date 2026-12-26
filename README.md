@@ -73,6 +73,35 @@ requests to `/api/demo` every two seconds (`ok`, `created`, `slow`,
 `not_found`, `error`) so the dashboard always has recent data. Disable it with
 `DEMO_TRAFFIC=false`.
 
+## Run the container
+
+The `Container` workflow builds the image on every push/PR and publishes it to
+GHCR on `main` and version tags:
+
+- `ghcr.io/timelessmetrics/timeless_website:latest`
+- `ghcr.io/timelessmetrics/timeless_website:main`
+- `ghcr.io/timelessmetrics/timeless_website:vX.Y.Z` (tag pushes)
+- `ghcr.io/timelessmetrics/timeless_website:sha-<commit>`
+
+Run it locally with Podman:
+
+```bash
+podman run -d --name timeless-website \
+  -e SECRET_KEY_BASE="$(openssl rand -base64 48)" \
+  -e PHX_HOST=localhost \
+  -p 5880:5880 \
+  -v timeless_website_observability_data:/observability \
+  ghcr.io/timelessmetrics/timeless_website:latest
+
+curl -fsS http://localhost:5880/health
+# open http://localhost:5880
+```
+
+The image runs as `nobody`, exposes `/health`, stores telemetry in
+`/observability`, and includes a `HEALTHCHECK`. Set `PHX_HOST` to the public
+domain (and put a TLS reverse proxy in front, as in `deploy/Caddyfile`) for a
+public deployment. For Docker instead of Podman, swap `podman` for `docker`.
+
 ## Editing documentation
 
 Guides live in `priv/docs/*.md` with simple front matter:
@@ -114,4 +143,6 @@ directly (they are what `record_casts.sh` passes to `asciinema rec`).
 
 See [deploy/DEPLOYMENT.md](deploy/DEPLOYMENT.md). The app is deployed as a
 Podman Compose container behind Caddy at `timelessmetrics.com`, with one
-persistent telemetry volume (`/observability`).
+persistent telemetry volume (`/observability`). CI publishes the same image to
+`ghcr.io/timelessmetrics/timeless_website`; the compose file references it and
+can also build from source.

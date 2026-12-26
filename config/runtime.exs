@@ -51,12 +51,26 @@ if config_env() == :prod do
   host = System.get_env("PHX_HOST") || "timelessmetrics.com"
   port = String.to_integer(System.get_env("PORT") || "5880")
   bind_ip = System.get_env("PHX_IP") || "0.0.0.0"
+  local? = host in ["localhost", "127.0.0.1"]
 
   config :timeless_website, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
   config :timeless_website, TimelessWebsiteWeb.Endpoint,
-    url: [host: host, port: 443, scheme: "https"],
-    check_origin: ["https://#{host}", "https://www.#{host}"] |> Enum.uniq(),
+    url: [
+      host: host,
+      port: if(local?, do: port, else: 443),
+      scheme: if(local?, do: "http", else: "https")
+    ],
+    check_origin:
+      [
+        "https://#{host}",
+        "https://www.#{host}",
+        "http://#{host}:#{port}",
+        "http://www.#{host}:#{port}",
+        "http://localhost:#{port}",
+        "http://127.0.0.1:#{port}"
+      ]
+      |> Enum.uniq(),
     http: [ip: parse_ip.(bind_ip), port: port],
     secret_key_base: secret_key_base
 end
