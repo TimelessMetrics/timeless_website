@@ -1,16 +1,16 @@
 ---
-title: timeless-libsql
+title: timeless-sqlite
 description: The SQLite/libSQL extension at the heart of Timeless — three compressed telemetry virtual tables, SQL queries, maintenance commands, and compression accounting.
 section: SQLite & libSQL
 order: 10
-repo: https://github.com/awksedgreep/timeless-libsql
+repo: https://github.com/TimelessMetrics/timeless-sqlite
 ---
 
-# timeless-libsql
+# timeless-sqlite
 
 **Compressed metrics, logs, and traces inside SQLite or libSQL.**
 
-`timeless-libsql` is a loadable extension that adds three virtual table types
+`timeless-sqlite` is a loadable extension that adds three virtual table types
 to an ordinary SQLite-compatible database. It keeps compressed blocks, indexes,
 rollups, and maintenance metadata in that database, so the host keeps SQLite
 transactions, WAL, backup, and libSQL deployment choices.
@@ -24,14 +24,14 @@ SQLite path.
 Build the extension from source (Rust toolchain and stock `sqlite3`):
 
 ```bash
-git clone https://github.com/awksedgreep/timeless-libsql
-cd timeless-libsql
+git clone https://github.com/TimelessMetrics/timeless-sqlite
+cd timeless-sqlite
 cargo build --release -p timeless-ext
 # target/release/libtimeless_ext.so  (.dylib on macOS)
 ```
 
 Prebuilt native archives for Linux x86-64, Linux AArch64, and macOS Apple
-Silicon are published on the [GitHub releases page](https://github.com/awksedgreep/timeless-libsql/releases);
+Silicon are published on the [GitHub releases page](https://github.com/TimelessMetrics/timeless-sqlite/releases);
 see `docs/ARTIFACTS.md` in the repo for the canonical installation and checksum
 procedure.
 

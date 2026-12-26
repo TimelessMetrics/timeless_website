@@ -83,7 +83,7 @@ title: TimelessMetrics
 description: One-line summary shown on the docs index and home page.
 section: SQLite & libSQL
 order: 20
-repo: https://github.com/awksedgreep/timeless_metrics
+repo: https://github.com/TimelessMetrics/timeless_metrics
 docs_url: https://hexdocs.pm/timeless_metrics
 ---
 
@@ -106,8 +106,8 @@ bash scripts/record_casts.sh
 ```
 
 The cast scripts use the local repositories (`~/Documents/elixir/timeless/...`)
-by default; override with `TIMELESS_LIBSQL_DIR`, `TIMELESS_BEAM_ACCT_DIR`, and
-`TIMELESS_ACCT_DIR`. Individual scripts are in `scripts/casts/` and can be run
+by default; override with `TIMELESS_SQLITE_DIR` (the old `TIMELESS_LIBSQL_DIR` is
+still accepted), `TIMELESS_BEAM_ACCT_DIR`, and `TIMELESS_ACCT_DIR`. Individual scripts are in `scripts/casts/` and can be run
 directly (they are what `record_casts.sh` passes to `asciinema rec`).
 
 ## Deployment

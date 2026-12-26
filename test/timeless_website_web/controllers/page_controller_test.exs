@@ -6,7 +6,7 @@ defmodule TimelessWebsiteWeb.PageControllerTest do
 
     html = html_response(conn, 200)
     assert html =~ "Telemetry that lives"
-    assert html =~ "timeless-libsql"
+    assert html =~ "timeless-sqlite"
     assert html =~ "timeless_phoenix"
     assert html =~ "timeless-acct"
     assert html =~ "timeless_beam_acct"

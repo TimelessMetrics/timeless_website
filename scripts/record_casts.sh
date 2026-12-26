@@ -2,9 +2,9 @@
 # Record every asciinema example into priv/static/casts/.
 #
 # Requires: asciinema, mix/Elixir with the project deps fetched, sqlite3 with
-# extension loading, and the local Timeless repositories (timeless-libsql,
+# extension loading, and the local Timeless repositories (timeless-sqlite,
 # timeless-acct, timeless_beam_acct). Override locations with:
-#   TIMELESS_LIBSQL_DIR, TIMELESS_BEAM_ACCT_DIR, TIMELESS_ACCT_DIR
+#   TIMELESS_SQLITE_DIR (or legacy TIMELESS_LIBSQL_DIR), TIMELESS_BEAM_ACCT_DIR, TIMELESS_ACCT_DIR
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"

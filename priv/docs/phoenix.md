@@ -3,7 +3,7 @@ title: timeless_phoenix
 description: One dependency, one child spec, one router macro — persistent metrics, logs, and traces in Phoenix LiveDashboard.
 section: Phoenix Suite
 order: 10
-repo: https://github.com/awksedgreep/timeless_phoenix
+repo: https://github.com/TimelessMetrics/timeless_phoenix
 docs_url: https://hexdocs.pm/timeless_phoenix
 ---
 

@@ -101,7 +101,7 @@ or backup job.
 
 ## Retention and rollups
 
-- **timeless-libsql** gives you `prune:<ts>` and rollup declarations at table
+- **timeless-sqlite** gives you `prune:<ts>` and rollup declarations at table
   creation. Retention works on whole blocks: a block straddling the cutoff is
   kept, so retention is "at least this long".
 - **TimelessMetrics** retains raw points and builds hourly/daily rollup tiers

@@ -3,7 +3,7 @@ title: Dashboards
 description: Timeless LiveDashboard pages for metrics, logs, and traces — search, live tail, waterfalls, stats, backups, and the example served by this website.
 section: Phoenix Suite
 order: 20
-repo: https://github.com/awksedgreep/timeless_metrics_dashboard
+repo: https://github.com/TimelessMetrics/timeless_metrics_dashboard
 ---
 
 # Dashboards
@@ -18,7 +18,7 @@ public example dashboard.
 ## Timeless metrics dashboard
 
 Package: `timeless_metrics_dashboard` · repo:
-[awksedgreep/timeless_metrics_dashboard](https://github.com/awksedgreep/timeless_metrics_dashboard)
+[TimelessMetrics/timeless_metrics_dashboard](https://github.com/TimelessMetrics/timeless_metrics_dashboard)
 
 Phoenix LiveDashboard's built-in charts show real-time metrics that reset on
 every page load. This package bridges the gap: a telemetry reporter captures
@@ -70,7 +70,7 @@ end
 ## Logs dashboard
 
 Package: `timeless_logs_dashboard` · repo:
-[awksedgreep/timeless_logs_dashboard](https://github.com/awksedgreep/timeless_logs_dashboard)
+[TimelessMetrics/timeless_logs_dashboard](https://github.com/TimelessMetrics/timeless_logs_dashboard)
 
 A LiveDashboard page for browsing TimelessLogs with three tabs:
 
@@ -107,7 +107,7 @@ end
 ## Traces dashboard
 
 Package: `timeless_traces_dashboard` · repo:
-[awksedgreep/timeless_traces_dashboard](https://github.com/awksedgreep/timeless_traces_dashboard)
+[TimelessMetrics/timeless_traces_dashboard](https://github.com/TimelessMetrics/timeless_traces_dashboard)
 
 A LiveDashboard page for TimelessTraces with four tabs:
 

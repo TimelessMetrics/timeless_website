@@ -10,7 +10,7 @@ defmodule TimelessWebsiteWeb.DocsController do
     |> assign(:page_title, "Documentation")
     |> assign(
       :page_description,
-      "Guides for timeless-libsql, TimelessMetrics, TimelessLogs, TimelessTraces, the Phoenix suite, and accounting tools."
+      "Guides for timeless-sqlite, TimelessMetrics, TimelessLogs, TimelessTraces, the Phoenix suite, and accounting tools."
     )
     |> render(:index, groups: Docs.grouped(), docs_count: length(docs))
   end

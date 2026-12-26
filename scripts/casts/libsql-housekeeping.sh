@@ -2,7 +2,16 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-EXT="${TIMELESS_LIBSQL_DIR:-$HOME/Documents/elixir/timeless/timeless-libsql}/target/release/libtimeless_ext.so"
+if [ -n "${TIMELESS_SQLITE_DIR:-}" ]; then
+  SQLITE_DIR="$TIMELESS_SQLITE_DIR"
+elif [ -d "$HOME/Documents/elixir/timeless/timeless-sqlite" ]; then
+  SQLITE_DIR="$HOME/Documents/elixir/timeless/timeless-sqlite"
+elif [ -n "${TIMELESS_LIBSQL_DIR:-}" ]; then
+  SQLITE_DIR="$TIMELESS_LIBSQL_DIR"
+else
+  SQLITE_DIR="$HOME/Documents/elixir/timeless/timeless-libsql"
+fi
+EXT="$SQLITE_DIR/target/release/libtimeless_ext.so"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 cd "$WORK"

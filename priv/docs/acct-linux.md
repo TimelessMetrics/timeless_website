@@ -1,14 +1,14 @@
 ---
 title: timeless-acct (Linux)
-description: System and process accounting history for Linux in timeless-libsql — sar-style metrics, per-unit and per-process series, exit records, job spans, and a terminal viewer that rewinds.
+description: System and process accounting history for Linux in timeless-sqlite — sar-style metrics, per-unit and per-process series, exit records, job spans, and a terminal viewer that rewinds.
 section: Accounting
 order: 10
-repo: https://github.com/awksedgreep/timeless-acct
+repo: https://github.com/TimelessMetrics/timeless-acct
 ---
 
 # timeless-acct
 
-**System and process accounting history for Linux, in timeless-libsql.**
+**System and process accounting history for Linux, in timeless-sqlite.**
 
 `timeless-acct` records five things:
 
@@ -22,7 +22,7 @@ repo: https://github.com/awksedgreep/timeless-acct
 - a **trace for every job**: each build, each pipeline, each run of a service,
   as the tree of processes it was.
 
-It stores them in timeless-libsql, so they can be put on a Timeless Canvas and
+It stores them in timeless-sqlite, so they can be put on a Timeless Canvas and
 the timeline dragged back: what was this host doing, and which process was
 doing it, at 03:12 last Tuesday. It also has a terminal viewer with the same
 timeline.
@@ -31,7 +31,7 @@ timeline.
 
 ## Getting started
 
-From a [release](https://github.com/awksedgreep/timeless-acct/releases) for
+From a [release](https://github.com/TimelessMetrics/timeless-acct/releases) for
 x86_64 or aarch64 Linux (glibc 2.35+):
 
 ```bash
@@ -48,7 +48,7 @@ sudo dist/install.sh
 ```
 
 Building needs Rust 1.88+, a C compiler (SQLite is built in), and fetches
-timeless-libsql at the commit pinned in `Cargo.toml`. Linux only.
+timeless-sqlite at the commit pinned in `Cargo.toml`. Linux only.
 
 `dist/install.sh` installs:
 

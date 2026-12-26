@@ -3,7 +3,7 @@ title: timeless_beam_acct (BEAM)
 description: Process accounting history for a running BEAM node — VM metrics, per-application and per-group series, every exit, job trees as spans, recordings, and terminal/LiveDashboard viewing.
 section: Accounting
 order: 20
-repo: https://github.com/awksedgreep/timeless_beam_acct
+repo: https://github.com/TimelessMetrics/timeless_beam_acct
 docs_url: https://hexdocs.pm/timeless_beam_acct
 ---
 

@@ -3,7 +3,7 @@ title: TimelessLogs
 description: Embedded log compression and indexing for Elixir — Logger capture, filtered queries, lazy streams, live subscriptions, and a VictoriaLogs-compatible HTTP API.
 section: SQLite & libSQL
 order: 30
-repo: https://github.com/awksedgreep/timeless_logs
+repo: https://github.com/TimelessMetrics/timeless_logs
 docs_url: https://hexdocs.pm/timeless_logs
 ---
 

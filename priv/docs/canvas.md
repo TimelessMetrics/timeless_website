@@ -3,7 +3,7 @@ title: Canvas & TimelessUI
 description: The embeddable LiveView dashboard canvas and the full TimelessUI application — drag-and-drop graphs, timeline scrubbing, scrape targets, and network polling.
 section: Phoenix Suite
 order: 30
-repo: https://github.com/awksedgreep/timeless_canvas
+repo: https://github.com/TimelessMetrics/timeless_canvas
 ---
 
 # Canvas & TimelessUI
@@ -39,7 +39,7 @@ The package is not on Hex; add it from GitHub:
 ```elixir
 def deps do
   [
-    {:timeless_canvas, github: "awksedgreep/timeless_canvas", branch: "main"}
+    {:timeless_canvas, github: "TimelessMetrics/timeless_canvas", branch: "main"}
   ]
 end
 ```

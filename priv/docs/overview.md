@@ -3,7 +3,7 @@ title: Overview
 description: The Timeless family — one SQLite/libSQL extension for compressed telemetry, an embedded Elixir and Phoenix stack, and accounting history for Linux and the BEAM.
 section: Start Here
 order: 10
-repo: https://github.com/awksedgreep/timeless-libsql
+repo: https://github.com/TimelessMetrics/timeless-sqlite
 ---
 
 # Timeless
@@ -12,7 +12,7 @@ repo: https://github.com/awksedgreep/timeless-libsql
 > timestamp. That's how the name Timeless was born." — Mark Cotner
 
 Timeless is a family of observability tools built around one foundation: **the
-SQLite/libSQL extension [`timeless-libsql`](https://github.com/awksedgreep/timeless-libsql)**.
+SQLite/libSQL extension [`timeless-sqlite`](https://github.com/TimelessMetrics/timeless-sqlite)**.
 It adds compressed, indexed telemetry tables to the database file you already
 have. No server, no daemon, and no sidecar are required for the SQLite path.
 
@@ -49,7 +49,7 @@ host keeps its normal transactions, WAL, backups, and libSQL replication.
 
 ### SQLite & libSQL
 
-- **`timeless-libsql`** — the loadable SQLite extension and the SQL contract.
+- **`timeless-sqlite`** — the loadable SQLite extension and the SQL contract.
   Metrics, logs, traces, compression, maintenance commands, and a Rust HTTP
   data-plane/server for network access.
 - **`timeless_metrics`** — Elixir embedded time-series database on the libSQL
@@ -94,7 +94,7 @@ host keeps its normal transactions, WAL, backups, and libSQL replication.
 
 | If you want… | Start with |
 |---|---|
-| Compressed telemetry inside an existing SQLite/libSQL database | [timeless-libsql](/docs/libsql) |
+| Compressed telemetry inside an existing SQLite/libSQL database | [timeless-sqlite](/docs/libsql) |
 | Embedded metrics in an Elixir application | [timeless_metrics](/docs/metrics) |
 | Persistent logs from `Logger` | [timeless_logs](/docs/logs) |
 | OpenTelemetry spans stored locally | [timeless_traces](/docs/traces) |

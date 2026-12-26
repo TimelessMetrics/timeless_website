@@ -2,7 +2,15 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-LIBSQL="${TIMELESS_LIBSQL_DIR:-$HOME/Documents/elixir/timeless/timeless-libsql}"
+if [ -n "${TIMELESS_LIBSQL:-}" ]; then
+  LIBSQL="$TIMELESS_LIBSQL"
+elif [ -d "$HOME/Documents/elixir/timeless/timeless-sqlite" ]; then
+  LIBSQL="$HOME/Documents/elixir/timeless/timeless-sqlite"
+elif [ -n "${TIMELESS_LIBSQL_DIR:-}" ]; then
+  LIBSQL="$TIMELESS_LIBSQL_DIR"
+else
+  LIBSQL="$HOME/Documents/elixir/timeless/timeless-libsql"
+fi
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 cd "$WORK"

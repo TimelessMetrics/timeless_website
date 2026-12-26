@@ -3,7 +3,7 @@ title: TimelessStack
 description: The all-in-one observability container — ports, quick start, data plane architecture, retention defaults, and operations.
 section: Phoenix Suite
 order: 40
-repo: https://github.com/awksedgreep/timeless_stack
+repo: https://github.com/TimelessMetrics/timeless_stack
 ---
 
 # TimelessStack
@@ -84,7 +84,7 @@ check field.
 ## Data plane architecture
 
 The production data plane is three supervised, signal-specific Rust API
-processes backed by the public `timeless-libsql` extension. Phoenix remains the
+processes backed by the public `timeless-sqlite` extension. Phoenix remains the
 control plane: sessions, token issuance, authorization policy, tenancy, Canvas,
 dashboards, poller policy, cluster administration, and UI state.
 
@@ -160,9 +160,9 @@ Requires sibling repos checked out side-by-side: `timeless_stack`,
 `timeless_metrics`, and `timeless_ui`.
 
 ```bash
-git clone https://github.com/awksedgreep/timeless_stack
-git clone https://github.com/awksedgreep/timeless_metrics
-git clone https://github.com/awksedgreep/timeless_ui
+git clone https://github.com/TimelessMetrics/timeless_stack
+git clone https://github.com/TimelessMetrics/timeless_metrics
+git clone https://github.com/TimelessMetrics/timeless_ui
 
 cd timeless_stack
 mix deps.get
@@ -174,7 +174,7 @@ mix phx.server
 ### Building the container locally
 
 From the parent directory containing the repos, using a published
-timeless-libsql release tag (the data plane is downloaded and checksum-verified,
+timeless-sqlite release tag (the data plane is downloaded and checksum-verified,
 not built from source):
 
 ```bash

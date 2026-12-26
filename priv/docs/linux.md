@@ -3,7 +3,7 @@ title: timeless_linux
 description: A modern, embedded sar for Linux — local-first flight recorder capturing host metrics, process activity, and logs into an embedded Timeless database. Currently in the design phase.
 section: Accounting
 order: 30
-repo: https://github.com/awksedgreep/timeless_linux
+repo: https://github.com/TimelessMetrics/timeless_linux
 ---
 
 # timeless_linux
@@ -94,6 +94,6 @@ are defined in `COLLECTION.md` in the repository; the roadmap is in
 
 ## Links
 
-- Repository: https://github.com/awksedgreep/timeless_linux
+- Repository: https://github.com/TimelessMetrics/timeless_linux
 - `COLLECTION.md` — collector boundary and distribution support contract
 - `ROADMAP.md` — initial roadmap

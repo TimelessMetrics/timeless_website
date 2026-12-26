@@ -152,20 +152,20 @@ UI: `GET /` (built-in dashboard), `GET /chart` (SVG chart), `GET /health`.
 
 | Project | Repository |
 |---|---|
-| timeless-libsql | https://github.com/awksedgreep/timeless-libsql |
-| timeless_metrics | https://github.com/awksedgreep/timeless_metrics |
-| timeless_logs | https://github.com/awksedgreep/timeless_logs |
-| timeless_traces | https://github.com/awksedgreep/timeless_traces |
-| timeless_phoenix | https://github.com/awksedgreep/timeless_phoenix |
-| timeless_metrics_dashboard | https://github.com/awksedgreep/timeless_metrics_dashboard |
-| timeless_logs_dashboard | https://github.com/awksedgreep/timeless_logs_dashboard |
-| timeless_traces_dashboard | https://github.com/awksedgreep/timeless_traces_dashboard |
-| timeless_canvas | https://github.com/awksedgreep/timeless_canvas |
-| timeless_ui | https://github.com/awksedgreep/timeless_ui |
-| timeless_stack | https://github.com/awksedgreep/timeless_stack |
-| timeless-acct | https://github.com/awksedgreep/timeless-acct |
-| timeless_beam_acct | https://github.com/awksedgreep/timeless_beam_acct |
-| timeless_linux | https://github.com/awksedgreep/timeless_linux |
+| timeless-sqlite | https://github.com/TimelessMetrics/timeless-sqlite |
+| timeless_metrics | https://github.com/TimelessMetrics/timeless_metrics |
+| timeless_logs | https://github.com/TimelessMetrics/timeless_logs |
+| timeless_traces | https://github.com/TimelessMetrics/timeless_traces |
+| timeless_phoenix | https://github.com/TimelessMetrics/timeless_phoenix |
+| timeless_metrics_dashboard | https://github.com/TimelessMetrics/timeless_metrics_dashboard |
+| timeless_logs_dashboard | https://github.com/TimelessMetrics/timeless_logs_dashboard |
+| timeless_traces_dashboard | https://github.com/TimelessMetrics/timeless_traces_dashboard |
+| timeless_canvas | https://github.com/TimelessMetrics/timeless_canvas |
+| timeless_ui | https://github.com/TimelessMetrics/timeless_ui |
+| timeless_stack | https://github.com/TimelessMetrics/timeless_stack |
+| timeless-acct | https://github.com/TimelessMetrics/timeless-acct |
+| timeless_beam_acct | https://github.com/TimelessMetrics/timeless_beam_acct |
+| timeless_linux | https://github.com/TimelessMetrics/timeless_linux |
 
 ## Compressed telemetry at a glance
 

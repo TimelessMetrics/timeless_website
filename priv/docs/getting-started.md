@@ -3,13 +3,13 @@ title: Getting started
 description: Run Timeless in five minutes — stock sqlite3, an Elixir script, a Phoenix app, the container stack, or the accounting tools.
 section: Start Here
 order: 20
-repo: https://github.com/awksedgreep/timeless-libsql
+repo: https://github.com/TimelessMetrics/timeless-sqlite
 ---
 
 # Getting started
 
 Pick the path that matches what you are building. Every path stores data in the
-same timeless-libsql format.
+same timeless-sqlite format.
 
 ## 1. Stock SQLite (fastest)
 
@@ -18,8 +18,8 @@ shared library. On macOS, install a real `sqlite3` with `brew install sqlite`;
 Apple's `/usr/bin/sqlite3` refuses to load extensions.
 
 ```bash
-git clone https://github.com/awksedgreep/timeless-libsql
-cd timeless-libsql
+git clone https://github.com/TimelessMetrics/timeless-sqlite
+cd timeless-sqlite
 cargo build --release -p timeless-ext
 # produces target/release/libtimeless_ext.so (.dylib on macOS)
 
@@ -56,7 +56,7 @@ SELECT ts, level, message FROM logs WHERE service = 'web' AND level = 'info';
 SELECT hex(span_id), name, duration_ns FROM traces;
 ```
 
-The [timeless-libsql guide](/docs/libsql) covers the full column schemas,
+The [timeless-sqlite guide](/docs/libsql) covers the full column schemas,
 indexing choices, maintenance commands, and compression reports. Watch the
 recorded terminal tour in [Asciinema examples](/examples).
 
@@ -203,7 +203,7 @@ See [Linux accounting](/docs/acct-linux) and [BEAM accounting](/docs/acct-beam).
 
 - [Concepts](/docs/concepts) — how the storage model, retention, rollups, and
   compression work across the family.
-- [timeless-libsql](/docs/libsql) — the SQL extension underneath everything.
+- [timeless-sqlite](/docs/libsql) — the SQL extension underneath everything.
 - [Asciinema examples](/examples) — recordings of every feature in a real
   terminal.
 - [Reference](/docs/reference) — ports, time units, defaults, environment

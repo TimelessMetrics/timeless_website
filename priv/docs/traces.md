@@ -3,7 +3,7 @@ title: TimelessTraces
 description: Embedded OpenTelemetry span storage and compression for Elixir — direct SDK export, trace lookup, filtered queries, live tail, and OTLP/Jaeger HTTP endpoints.
 section: SQLite & libSQL
 order: 40
-repo: https://github.com/awksedgreep/timeless_traces
+repo: https://github.com/TimelessMetrics/timeless_traces
 docs_url: https://hexdocs.pm/timeless_traces
 ---
 

@@ -3,7 +3,7 @@ title: TimelessMetrics
 description: Embedded time-series database for Elixir — writes, queries, rollups, alerting, annotations, scraping, forecasting, charts, and Prometheus-compatible APIs.
 section: SQLite & libSQL
 order: 20
-repo: https://github.com/awksedgreep/timeless_metrics
+repo: https://github.com/TimelessMetrics/timeless_metrics
 docs_url: https://hexdocs.pm/timeless_metrics
 ---
 
@@ -19,7 +19,7 @@ and Prometheus/VictoriaMetrics compatibility.
 It runs as a library inside your Elixir application, as a local service with
 the included HTTP server, or in memory-only mode for tests.
 
-The default engine is `:libsql` — the `timeless-libsql` SQLite extension
+The default engine is `:libsql` — the `timeless-sqlite` SQLite extension
 stores time-series blocks, the series catalog, rollups, and admin data in one
 `metrics.db` file. Public Elixir and HTTP APIs stay the same.
 

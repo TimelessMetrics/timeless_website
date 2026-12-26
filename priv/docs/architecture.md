@@ -3,7 +3,7 @@ title: Site architecture
 description: How this website is built — Phoenix without a database, markdown guides, asciinema casts, the embedded telemetry demo, and the CI/build pipeline.
 section: Reference
 order: 20
-repo: https://github.com/awksedgreep/timeless_website
+repo: https://github.com/TimelessMetrics/timeless_website
 ---
 
 # Site architecture
