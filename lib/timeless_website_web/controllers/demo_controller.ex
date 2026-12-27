@@ -11,7 +11,17 @@ defmodule TimelessWebsiteWeb.DemoController do
 
   require Logger
 
+  @internal_header "x-timeless-internal-demo"
+
   def index(conn, params) do
+    if internal_request?(conn) do
+      respond(conn, params)
+    else
+      conn |> put_status(404) |> json(%{error: "not_found"})
+    end
+  end
+
+  defp respond(conn, params) do
     kind = params["kind"] || "ok"
     request_id = random_id()
 
@@ -53,6 +63,14 @@ defmodule TimelessWebsiteWeb.DemoController do
         Logger.info("demo request completed", demo_kind: "ok", request_id: request_id)
         json(conn, %{ok: true, kind: "ok"})
     end
+  end
+
+  defp internal_request?(conn) do
+    expected = Application.get_env(:timeless_website, :internal_demo_token)
+    provided = conn |> get_req_header(@internal_header) |> List.first()
+
+    is_binary(expected) and is_binary(provided) and
+      Plug.Crypto.secure_compare(provided, expected)
   end
 
   defp random_id do

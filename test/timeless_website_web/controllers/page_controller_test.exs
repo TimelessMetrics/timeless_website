@@ -55,12 +55,21 @@ defmodule TimelessWebsiteWeb.PageControllerTest do
     assert response(conn, 200) == "ok\n"
   end
 
-  test "GET /api/demo returns kind-specific status", %{conn: conn} do
-    conn = get(conn, ~p"/api/demo", %{"kind" => "created"})
-    assert json_response(conn, 201)["kind"] == "created"
+  test "GET /api/demo is internal-only and returns kind-specific status", %{conn: conn} do
+    assert json_response(get(conn, ~p"/api/demo"), 404)["error"] == "not_found"
 
-    conn = get(build_conn(), ~p"/api/demo", %{"kind" => "not_found"})
-    assert json_response(conn, 404)["error"] == "not_found"
+    conn = put_req_header(build_conn(), "x-timeless-internal-demo", "wrong-token")
+    assert json_response(get(conn, ~p"/api/demo"), 404)["error"] == "not_found"
+
+    conn = build_conn() |> put_req_header("x-timeless-internal-demo", "test-internal-demo-token")
+
+    assert json_response(get(conn, ~p"/api/demo", %{"kind" => "created"}), 201)["kind"] ==
+             "created"
+
+    conn = build_conn() |> put_req_header("x-timeless-internal-demo", "test-internal-demo-token")
+
+    assert json_response(get(conn, ~p"/api/demo", %{"kind" => "not_found"}), 404)["error"] ==
+             "not_found"
   end
 
   test "GET /dashboard redirects to the LiveDashboard home", %{conn: conn} do

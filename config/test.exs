@@ -6,7 +6,9 @@ config :timeless_website, TimelessWebsiteWeb.Endpoint,
   secret_key_base: "cG1B1MUinwpJN/BFCktl9WEGGwlW9YoYediRCsnv7PHiQIsonsF+73DceMlJeu3J",
   server: false
 
-config :timeless_website, demo_traffic: false
+config :timeless_website,
+  demo_traffic: false,
+  internal_demo_token: "test-internal-demo-token"
 
 config :logger, level: :warning
 

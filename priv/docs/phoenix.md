@@ -196,8 +196,10 @@ structured metadata so all three dashboard pages fill up.
 
 For this website, `TimelessWebsite.DemoTraffic` takes a different approach: it
 sends real HTTP requests to `/api/demo`, exercising the full Phoenix pipeline
-so endpoint telemetry, spans, and logs are produced by actual requests. Disable
-it with `DEMO_TRAFFIC=false`.
+so endpoint telemetry, spans, and logs are produced by actual requests. That
+route is internal-only: the reverse proxy blocks it publicly and the
+controller also requires a random per-boot token sent by the generator.
+Disable it with `DEMO_TRAFFIC=false`.
 
 ## Production
 

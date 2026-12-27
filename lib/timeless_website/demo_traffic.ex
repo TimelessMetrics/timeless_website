@@ -33,9 +33,14 @@ defmodule TimelessWebsite.DemoTraffic do
   @impl true
   def handle_info(:tick, %{tick: tick} = state) do
     kind = pick_kind()
+    token = Application.fetch_env!(:timeless_website, :internal_demo_token)
 
     Task.Supervisor.start_child(TimelessWebsite.TaskSupervisor, fn ->
-      Req.get(demo_url(kind), retry: false, receive_timeout: 3_000)
+      Req.get(demo_url(kind),
+        headers: [{"x-timeless-internal-demo", token}],
+        retry: false,
+        receive_timeout: 3_000
+      )
     end)
 
     Process.send_after(self(), :tick, @interval)

@@ -1,4 +1,7 @@
 timelessmetrics.com {
+	@internal_demo path /api/demo /api/demo/*
+	respond @internal_demo "Not Found" 404
+
 	reverse_proxy 127.0.0.1:5880 {
 		header_up X-Forwarded-For {remote_host}
 	}

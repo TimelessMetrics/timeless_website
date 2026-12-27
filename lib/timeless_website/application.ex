@@ -5,6 +5,8 @@ defmodule TimelessWebsite.Application do
 
   @impl true
   def start(_type, _args) do
+    _ = ensure_internal_demo_token()
+
     observability_data_dir =
       Application.get_env(:timeless_website, :observability_data_dir, "priv/observability")
 
@@ -40,5 +42,17 @@ defmodule TimelessWebsite.Application do
   def config_change(changed, _new, removed) do
     TimelessWebsiteWeb.Endpoint.config_change(changed, removed)
     :ok
+  end
+
+  defp ensure_internal_demo_token do
+    case Application.get_env(:timeless_website, :internal_demo_token) do
+      token when is_binary(token) and byte_size(token) >= 16 ->
+        token
+
+      _ ->
+        token = :crypto.strong_rand_bytes(32) |> Base.url_encode64(padding: false)
+        Application.put_env(:timeless_website, :internal_demo_token, token)
+        token
+    end
   end
 end

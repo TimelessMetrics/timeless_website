@@ -73,10 +73,12 @@ the embedded libSQL stores for:
   TimelessTraces.
 
 `TimelessWebsite.DemoTraffic` sends a real HTTP request to `/api/demo` every
-two seconds (weighted: ok, created, slow, not_found, error). The controller
-logs structured messages and returns the matching status, so endpoint
-telemetry, spans, and logs are all produced by real requests. Set
-`DEMO_TRAFFIC=false` to disable it.
+two seconds (weighted: ok, created, slow, not_found, error). The route is
+internal-only: the reverse proxy blocks it publicly and the controller also
+requires a random per-boot token sent by the generator. The controller logs
+structured messages and returns the matching status, so endpoint telemetry,
+spans, and logs are all produced by real requests. Set `DEMO_TRAFFIC=false` to
+disable it.
 
 The router mounts `timeless_phoenix_dashboard "/dashboard"` with
 `allow_destructive_actions: false`, producing the LiveDashboard home with

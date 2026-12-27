@@ -69,9 +69,10 @@ libSQL stores under `OBSERVABILITY_DATA_DIR` (default `priv/observability`):
 
 The router mounts the public LiveDashboard at `/dashboard` with the Timeless
 metrics, logs, and traces pages. `TimelessWebsite.DemoTraffic` sends real HTTP
-requests to `/api/demo` every two seconds (`ok`, `created`, `slow`,
-`not_found`, `error`) so the dashboard always has recent data. Disable it with
-`DEMO_TRAFFIC=false`.
+requests to the internal-only `/api/demo` endpoint every two seconds (`ok`,
+`created`, `slow`, `not_found`, `error`) so the dashboard always has recent
+data. The reverse proxy blocks `/api/demo` publicly and the app additionally
+requires a random per-boot token. Disable it with `DEMO_TRAFFIC=false`.
 
 ## Run the container
 
