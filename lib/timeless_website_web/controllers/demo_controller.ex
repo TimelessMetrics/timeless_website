@@ -44,7 +44,7 @@ defmodule TimelessWebsiteWeb.DemoController do
       "not_found" ->
         Logger.warning("demo resource not found",
           demo_kind: kind,
-          path: "/api/demo",
+          path: "/internal/demo",
           request_id: request_id
         )
 

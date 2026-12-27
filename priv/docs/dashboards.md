@@ -206,11 +206,12 @@ Key details:
   `TimelessPhoenix.DefaultMetrics.all()`, and a `telemetry_poller` runs with the
   default VM measurements.
 - **Demo traffic** — `TimelessWebsite.DemoTraffic` sends a real HTTP request to
-  the internal-only `/api/demo` endpoint every two seconds with weighted kinds
-  (`ok`, `created`, `slow`, `not_found`, `error`). The reverse proxy rejects
-  public `/api/demo` requests, and the controller also requires a random
-  per-boot token sent only by the generator. The controller logs with
-  structured metadata and returns the matching status; OpenTelemetry Phoenix
+  the internal-only `/internal/demo` endpoint every two seconds with weighted
+  kinds (`ok`, `created`, `slow`, `not_found`, `error`). The reverse proxy
+  rejects public `/api/demo` and `/internal/demo` requests, the controller
+  requires a random per-boot token sent only by the generator, and access
+  logging is suppressed for that route. The controller logs with structured
+  metadata and returns the matching status; OpenTelemetry Phoenix
   instrumentation creates spans; Phoenix endpoint telemetry feeds metrics.
 - **Real site traffic** — documentation, examples, and this dashboard itself
   also produce logs, spans, and metrics.

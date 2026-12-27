@@ -42,9 +42,13 @@ defmodule TimelessWebsiteWeb.Router do
     )
   end
 
-  scope "/api", TimelessWebsiteWeb do
+  scope "/internal", TimelessWebsiteWeb do
     pipe_through :api
 
-    get "/demo", DemoController, :index
+    # Called by TimelessWebsite.DemoTraffic over loopback only. The public
+    # reverse proxy blocks this path and the controller requires the per-boot
+    # token; request access logging is suppressed so demo traffic stays
+    # distinct from real site traffic in the dashboard.
+    get "/demo", DemoController, :index, log: false
   end
 end

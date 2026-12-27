@@ -58,7 +58,7 @@ defmodule TimelessWebsite.DemoTraffic do
 
   defp demo_url(kind) do
     port = endpoint_port()
-    "http://127.0.0.1:#{port}/api/demo?kind=#{kind}"
+    "http://127.0.0.1:#{port}/internal/demo?kind=#{kind}"
   end
 
   defp endpoint_port do
